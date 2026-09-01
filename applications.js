@@ -1,6 +1,6 @@
 const applicationsConfig = {
   isOpen: true,
-  testUrl: "https://protocolo-heron.vercel.app/"
+  testUrl: "https://juanulloa2050.github.io/semillero-robotica-prueba/"
 };
 
 document.addEventListener("DOMContentLoaded", () => {
