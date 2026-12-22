@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Ecosystem Safeguard | Sabana Herons</title>
+        <meta name="description" content="Aerial monitoring and computer vision to protect Colombian páramos, supported by EPICS in IEEE and the municipality of Sopó.">
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="Sabana Herons">
+        <meta property="og:title" content="Ecosystem Safeguard | Sabana Herons">
+        <meta property="og:description" content="Aerial monitoring and computer vision to protect Colombian páramos, supported by EPICS in IEEE and the municipality of Sopó.">
+        <meta property="og:url" content="https://applied-robotics-unisabana.github.io/SabanaHeronsWeb/ecosystem.html">
+        <meta property="og:image" content="https://applied-robotics-unisabana.github.io/SabanaHeronsWeb/images/web/share.jpg">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta name="twitter:card" content="summary_large_image">
+        <link rel="icon" href="images/Garza.png" type="image/png">
+        <link rel="preload" href="fonts/libre-franklin-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+        <link rel="stylesheet" type="text/css" href="style.css">
+        <script src="site.js"></script>
+    </head>
+    <body>
+        <a class="skip-link visually-hidden" href="#content">Skip to content</a>
+        <header>
+            <a class="brand" href="index.html" translate="no"><img src="images/web/heron-160.webp" alt="" id="logo" width="53" height="53">Sabana Herons</a>
+            <nav class="nav-links" id="site-nav" aria-label="Main">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="team.html">Team</a>
+                <a href="experiences.html">Experiences</a>
+                <a href="projects.html" aria-current="true">Projects</a>
+                <a href="members.html">For members</a>
+            </nav>
+        </header>
+        <main id="hsl">
+            <a id="content" tabindex="-1"></a>
+            <section class="hsl-hero">
+                <h1>Ecosystem Safeguard</h1>
+                <p>Ecosystem Safeguard supports the protection of Colombian páramos and water resources through aerial monitoring and computer vision. Developed at Universidad de La Sabana with EPICS in IEEE support and collaboration from the municipality of Sopó, the project aims to make livestock monitoring in difficult-to-access areas more efficient and informative.</p>
+            </section>
+
+            <section class="hsl-section">
+                <h2>System Architecture</h2>
+                <div class="contributions">
+                    <div>
+                        <h3>Aerial Data Collection</h3>
+                        <p>Drone imagery provides observations of livestock and surrounding terrain.</p>
+                    </div>
+                    <div>
+                        <h3>AI-Powered Detection</h3>
+                        <p>A YOLO model identifies cattle in aerial images and creates annotated visual results.</p>
+                    </div>
+                    <div>
+                        <h3>Geospatial Analysis</h3>
+                        <p>GPS data from image EXIF metadata is used to display observations on an interactive map.</p>
+                    </div>
+                    <div>
+                        <h3>Reporting</h3>
+                        <p>The system summarizes processing sessions and exports annotated imagery, CSV coordinates and JSON manifests.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="hsl-section">
+                <h2>Technology</h2>
+                <p>The desktop application uses Python, PyQt6, Ultralytics YOLO, OpenCV and Folium to process aerial images, inspect detections and generate georeferenced reports.</p>
+            </section>
+
+            <section class="hsl-section">
+                <h2>Community Impact</h2>
+                <p>Funding obtained through EPICS in IEEE in 2025 supported the development of this initiative. The project is designed to support environmental monitoring and municipal decision-making for the protection of local ecosystems.</p>
+                <a class="text-link" href="https://epics.ieee.org/project/autonomous-aerial-surveillance-for-livestock-monitoring-and-water-protection-in-colombias-moorlands/" target="_blank" rel="noopener">Official project page at EPICS in IEEE</a>
+            </section>
+        </main>
+        <footer class="footer">
+            <div class="footer-top" id="col1-footer">
+                <div class="footer-col" id="col12-footer">
+                    <img src="images/web/logo-full-320.webp" alt="Applied Robotics Research Seedbed, Universidad de La Sabana" class="footer-logo" width="160" height="160" loading="lazy">
+                    <img src="images/logoUnisabana.png" alt="Universidad de La Sabana, Faculty of Engineering" id="logoUnisabana" width="200" height="82" loading="lazy">
+                </div>
+                <div id="footer-contactLocation">
+                    <div class="footer-col footer-info">
+                        <h3>Contact Details</h3>
+                        <p><span>Email:</span> <a href="mailto:jorge.castellanos@unisabana.edu.co" translate="no">jorge.castellanos@unisabana.edu.co</a></p>
+                        <a href="https://www.instagram.com/applied_robotics_unisabana?igsh=b2ZmeTJqb3Zyenk=" target="_blank" rel="noopener" class="icon"><img src="images/instagram.png" alt="Instagram" id="instagram" width="17" height="17"></a>
+                    </div>
+
+                    <div class="footer-col footer-info">
+                        <h3>Location</h3>
+                        <p translate="no">Campus del Puente del Común,<br>
+                        Km. 7, Autopista Norte de Bogotá.<br>
+                        Chía, Cundinamarca, Colombia.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <hr class="footer-divider">
+            <div class="footer-bottom">
+                <span class="copyright">
+                    This website does not represent Universidad de La Sabana and reflects only the views and work of the Applied Robotics Research Seedbed.
+                </span>
+            </div>
+        </footer>
+    </body>
+</html>

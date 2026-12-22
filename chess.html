@@ -3,38 +3,112 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Working on it | Sabana Herons</title>
+        <title>UR5 ChessBot | Sabana Herons</title>
+        <meta name="description" content="A UR5 collaborative robot that plays physical chess against people using computer vision and symbolic game-state reasoning.">
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="Sabana Herons">
+        <meta property="og:title" content="UR5 ChessBot | Sabana Herons">
+        <meta property="og:description" content="A UR5 collaborative robot that plays physical chess against people using computer vision and symbolic game-state reasoning.">
+        <meta property="og:url" content="https://applied-robotics-unisabana.github.io/SabanaHeronsWeb/chess.html">
+        <meta property="og:image" content="https://applied-robotics-unisabana.github.io/SabanaHeronsWeb/images/web/share.jpg">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta name="twitter:card" content="summary_large_image">
         <link rel="icon" href="images/Garza.png" type="image/png">
-        <link rel="stylesheet" href="style.css">
+        <link rel="preload" href="fonts/libre-franklin-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+        <link rel="stylesheet" type="text/css" href="style.css">
+        <script src="site.js"></script>
     </head>
     <body>
-
+        <a class="skip-link visually-hidden" href="#content">Skip to content</a>
         <header>
-            <a href="index.html">
-                <h2>
-                    <img src="images/Garza.png" alt="Logo" id="logo">
-                    Sabana Herons
-                </h2>
-            </a>
+            <a class="brand" href="index.html" translate="no"><img src="images/web/heron-160.webp" alt="" id="logo" width="53" height="53">Sabana Herons</a>
+            <nav class="nav-links" id="site-nav" aria-label="Main">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="team.html">Team</a>
+                <a href="experiences.html">Experiences</a>
+                <a href="projects.html" aria-current="true">Projects</a>
+                <a href="members.html">For members</a>
+            </nav>
         </header>
+        <main id="hsl">
+            <a id="content" tabindex="-1"></a>
+            <section class="hsl-hero">
+                <h1>UR5 ChessBot</h1>
+                <p>Our UR5 collaborative robot plays physical chess against human opponents by integrating computer vision, symbolic game-state reasoning and robotic manipulation. The system validates observed board changes against chess rules before acting and can recover from illegal piece movements, preserving the last valid game state.</p>
+            </section>
 
-        <main class="working">
-            <img src="images/working.png" alt="Working icon" class="working-icon">
+            <div class="photo-pair">
+                <img src="images/web/chess-table-1226.webp" srcset="images/web/chess-table-640.webp 640w, images/web/chess-table-1226.webp 1226w" sizes="(max-width: 900px) 84vw, 42vw" width="1226" height="697" alt="UR5 robot arm over a chessboard, next to the turn button and a laptop" fetchpriority="high">
+                <img src="images/web/chess-outdoor-900.webp" srcset="images/web/chess-outdoor-640.webp 640w, images/web/chess-outdoor-900.webp 900w" sizes="(max-width: 900px) 84vw, 42vw" width="900" height="1600" alt="UR5 robot arm playing chess on a wooden table" loading="lazy">
+            </div>
 
-            <h1>We’re working on it</h1>
+            <section class="hsl-section">
+                <h2>System Architecture</h2>
+                <div class="contributions">
+                    <div>
+                        <h3>Computer Vision</h3>
+                        <p>A wrist-mounted RGB camera and OpenCV localize and rectify the board. Two convolutional neural networks classify square occupancy and piece color.</p>
+                    </div>
+                    <div>
+                        <h3>Game-State Reasoning</h3>
+                        <p>python-chess validates legal transitions and tracks piece identity using the previous board state. Stockfish selects the robot's response.</p>
+                    </div>
+                    <div>
+                        <h3>Robotic Manipulation</h3>
+                        <p>The UR5 robot and Robotiq gripper execute calibrated pick-and-place commands for standard and special chess moves through URScript.</p>
+                    </div>
+                    <div>
+                        <h3>Human–Robot Interaction and Recovery</h3>
+                        <p>A turn-shift button and graphical interface coordinate gameplay. Illegal moves trigger recovery of the previous valid board state.</p>
+                    </div>
+                </div>
+            </section>
 
-            <p>
-                This project page is currently under development.
-                We’re building something exciting, stay tuned!
-            </p>
+            <section class="hsl-section">
+                <h2>Experimental Results</h2>
+                <table class="measurements">
+                    <tr><th scope="row">Physical chess matches (50 indoors, 20 outdoors)</th><td translate="no">70</td></tr>
+                    <tr><th scope="row">Occupancy detection accuracy</th><td translate="no">98.25%</td></tr>
+                    <tr><th scope="row">Piece color classification accuracy</th><td translate="no">97.12%</td></tr>
+                    <tr><th scope="row">Mean standard move cycle</th><td translate="no">15.826 s</td></tr>
+                </table>
+            </section>
 
-            <a href="projects.html" class="back-btn">← Back to projects</a>
+            <section class="hsl-section">
+                <h2>Research</h2>
+                <ul class="papers">
+                    <li><cite lang="en" translate="no">Vision-Guided Autonomous Chess with State Validation and Recovery on a UR5 Collaborative Robot</cite><span translate="no">LARS/LARC 2026</span></li>
+                </ul>
+            </section>
         </main>
-
         <footer class="footer">
+            <div class="footer-top" id="col1-footer">
+                <div class="footer-col" id="col12-footer">
+                    <img src="images/web/logo-full-320.webp" alt="Applied Robotics Research Seedbed, Universidad de La Sabana" class="footer-logo" width="160" height="160" loading="lazy">
+                    <img src="images/logoUnisabana.png" alt="Universidad de La Sabana, Faculty of Engineering" id="logoUnisabana" width="200" height="82" loading="lazy">
+                </div>
+                <div id="footer-contactLocation">
+                    <div class="footer-col footer-info">
+                        <h3>Contact Details</h3>
+                        <p><span>Email:</span> <a href="mailto:jorge.castellanos@unisabana.edu.co" translate="no">jorge.castellanos@unisabana.edu.co</a></p>
+                        <a href="https://www.instagram.com/applied_robotics_unisabana?igsh=b2ZmeTJqb3Zyenk=" target="_blank" rel="noopener" class="icon"><img src="images/instagram.png" alt="Instagram" id="instagram" width="17" height="17"></a>
+                    </div>
+
+                    <div class="footer-col footer-info">
+                        <h3>Location</h3>
+                        <p translate="no">Campus del Puente del Común,<br>
+                        Km. 7, Autopista Norte de Bogotá.<br>
+                        Chía, Cundinamarca, Colombia.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <hr class="footer-divider">
             <div class="footer-bottom">
-                <span>
-                    This website does not represent Universidad de la sabana and reflects only the views and work of the Applied Robotics Research Seedbed.
+                <span class="copyright">
+                    This website does not represent Universidad de La Sabana and reflects only the views and work of the Applied Robotics Research Seedbed.
                 </span>
             </div>
         </footer>

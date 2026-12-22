@@ -1,35 +1,40 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
     <head>
-        <meta charset="UTF-8" name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>RoboCup HSL | Sabana Herons</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Humanoid Soccer League | Sabana Herons</title>
+        <meta name="description" content="Fully autonomous NAO robots competing in RoboCup: history, 2026 results, technical contributions and open-source code.">
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="Sabana Herons">
+        <meta property="og:title" content="Humanoid Soccer League | Sabana Herons">
+        <meta property="og:description" content="Fully autonomous NAO robots competing in RoboCup: history, 2026 results, technical contributions and open-source code.">
+        <meta property="og:url" content="https://applied-robotics-unisabana.github.io/SabanaHeronsWeb/hsl.html">
+        <meta property="og:image" content="https://applied-robotics-unisabana.github.io/SabanaHeronsWeb/images/web/share.jpg">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta name="twitter:card" content="summary_large_image">
         <link rel="icon" href="images/Garza.png" type="image/png">
+        <link rel="preload" href="fonts/libre-franklin-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
         <link rel="stylesheet" type="text/css" href="style.css">
+        <script src="site.js"></script>
         <script src="gallery.js" defer></script>
     </head>
     <body>
+        <a class="skip-link visually-hidden" href="#content">Skip to content</a>
         <header>
-            <a href="index.html">
-                <h2>
-                    <img src="images/Garza.png" alt="Logo" id="logo"> 
-                    Sabana Herons
-                </h2>
-            </a>
-            <input type="checkbox" id="menu-toggle">
-            <label for="menu-toggle" class="menu-icon">
-                <span></span>
-                <span></span>
-                <span></span>
-            </label>
-            <nav class="nav-links">
+            <a class="brand" href="index.html" translate="no"><img src="images/web/heron-160.webp" alt="" id="logo" width="53" height="53">Sabana Herons</a>
+            <nav class="nav-links" id="site-nav" aria-label="Main">
                 <a href="index.html">Home</a>
                 <a href="about.html">About</a>
                 <a href="team.html">Team</a>
                 <a href="experiences.html">Experiences</a>
-                <a href="projects.html">Projects</a>
+                <a href="projects.html" aria-current="true">Projects</a>
+                <a href="members.html">For members</a>
             </nav>
         </header>
         <main id="hsl">
+            <a id="content" tabindex="-1"></a>
             <!-- HERO -->
             <section class="hsl-hero">
                 <h1>RoboCup Humanoid Soccer League</h1>
@@ -40,26 +45,44 @@
             <section class="hsl-section">
                 <h2>Our History in RoboCup</h2>
                 <p>Our journey on the global stage is defined by continuous growth and competitive excellence. We made history at RoboCup 2019 in Sydney, where we achieved the Challenge Shield Runner-Up title (2nd Place), proving our capability against top international teams.</p>
-                <p>We continued our legacy at RoboCup 2022 in Bangkok, facing elite opponents and refining our strategies. Most recently, we competed at RoboCup 2024 in the Netherlands, showcasing our latest advancements in autonomy and vision. With every tournament, we evolve, learning from the best and pushing the limits of what our robots can do.</p>
+                <p>We continued our legacy at RoboCup 2022 in Bangkok, facing elite opponents and refining our strategies. At RoboCup 2024 in the Netherlands, we showcased our advancements in autonomy and vision, and in 2026 we moved to the Humanoid Soccer League in Incheon, South Korea. With every tournament, we evolve, learning from the best and pushing the limits of what our robots can do.</p>
+            </section>
+
+            <section class="hsl-section">
+                <h2>RoboCup 2026</h2>
+                <p>2026 marked our transition from the Standard Platform League to the Humanoid Soccer League Small Division. Competing with NAO V6 robots in Incheon, South Korea, we adapted B-Human 2023 to the HSL rules and finished in the 9th–12th place group.</p>
+                <div class="contributions">
+                    <div>
+                        <h3>Rules and Tactics</h3>
+                        <p>HSL GameController integration, team strategies, restart handling and set plays.</p>
+                    </div>
+                    <div>
+                        <h3>Perception</h3>
+                        <p>Onboard YOLOv8n ball detection with ONNX, asynchronous inference, lightweight tracking and custom whistle recognition.</p>
+                    </div>
+                    <div>
+                        <h3>Reinforcement Learning</h3>
+                        <p>Teacher-guided behavioral cloning followed by PPO/MAPPO in SimRobot, enabling role-conditioned skill selection on NAO.</p>
+                    </div>
+                    <div>
+                        <h3>Robot Control</h3>
+                        <p>Integration with B-Human motion and skill execution, legal-action gates and classical fallback.</p>
+                    </div>
+                </div>
             </section>
 
             <section class="hsl-section light-bg">
                 <h2>Built on B-Human 2023</h2>
                 <p>
-                    Our software architecture is built upon the robust 
-                    <a href="https://docs.b-human.de/coderelease2023/" target="_blank" style="color: #003366; font-weight: bold; text-decoration: underline;">
-                        B-Human 2023 Code Release
-                    </a>. 
-                    Leveraging this state-of-art framework, we have gone beyond standard integration, 
-                    <strong>implementing major modifications that range from advanced environmental perception to complex autonomous behaviors,</strong> 
+                    Our software architecture is built upon the robust
+                    <a href="https://docs.b-human.de/coderelease2023/" target="_blank" rel="noopener">B-Human 2023 Code Release</a>.
+                    Leveraging this state-of-the-art framework, we have gone beyond standard integration, <strong>implementing major modifications that range from advanced environmental perception to complex autonomous behaviors,</strong>
                     ensuring our robots adapt intelligently to every game situation.
                 </p>
 
-                <div style="margin-top: 2rem; padding: 15px; background-color: rgba(0, 0, 0, 0.05); border-left: 5px solid #003366; font-size: 0.9rem; color: #555; border-radius: 4px; text-align: left;">
-                    <strong>Reference:</strong><br>
-                    Röfer, T., Laue, T., Böse, F., Hasselbring, A., Lienhoop, J., Monnerjahn, L. M., Reichenberg, P., & Schreiber, S. (2023). 
-                    <em>B-Human Code Release Documentation 2023</em>. 
-                    <a href="https://docs.b-human.de/coderelease2023/" target="_blank" style="color: #003366; text-decoration: underline;">Available online</a>.
+                <div class="reference">
+                    <strong>Reference</strong>
+                    <p lang="en" translate="no">Röfer, T., Laue, T., Böse, F., Hasselbring, A., Lienhoop, J., Monnerjahn, L. M., Reichenberg, P., &amp; Schreiber, S. (2023). <em>B-Human Code Release Documentation 2023</em>. <a href="https://docs.b-human.de/coderelease2023/" target="_blank" rel="noopener">docs.b-human.de/coderelease2023</a></p>
                 </div>
             </section>
 
@@ -67,27 +90,34 @@
             <section class="hsl-section">
                 <h2>Our Contributions</h2>
                 <p>
-                    We go beyond standard implementation by optimizing core systems for real-world performance. 
+                    We go beyond standard implementation by optimizing core systems for real-world performance.
                     Our research focuses on two key technical breakthroughs:
                 </p>
-            
-                <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 2rem;">
-            
-                    <div style="flex: 1; min-width: 300px; background: #f8f9fa; padding: 25px; border-radius: 8px; border-top: 4px solid #003366;">
-                        <h3 style="margin-top: 0; color: #003366; font-size: 1.3rem;">Dynamic Tactical Intelligence</h3>
-                        <p style="font-size: 0.95rem; line-height: 1.6; color: #444;">
+
+                <div class="contributions">
+
+                    <div>
+                        <h3>Dynamic Tactical Intelligence</h3>
+                        <p>
                             We moved beyond rigid positioning. Utilizing <strong>Reinforcement Learning</strong>, our robots now possess "liquid" spatial awareness, enabling them to adapt their formation organically in response to opponent movements and field openings, rather than adhering to static coordinates.
                         </p>
                     </div>
-            
-                    <div style="flex: 1; min-width: 300px; background: #f8f9fa; padding: 25px; border-radius: 8px; border-top: 4px solid #003366;">
-                        <h3 style="margin-top: 0; color: #003366; font-size: 1.3rem;">Ultra-Efficient Perception</h3>
-                        <p style="font-size: 0.95rem; line-height: 1.6; color: #444;">
+
+                    <div>
+                        <h3>Ultra-Efficient Perception</h3>
+                        <p>
                             We developed a custom <strong>Whistle Detection algorithm</strong> designed for hardware-constrained environments. It eliminates the need for resource-heavy FFT or neural networks, delivering high accuracy and noise immunity while maintaining minimal CPU usage.
                         </p>
                     </div>
-            
+
                 </div>
+            </section>
+
+            <section class="hsl-section">
+                <h2>Research</h2>
+                <ul class="papers">
+                    <li><cite lang="en" translate="no">A Teacher-Guided Reinforcement Learning Pipeline for Role-Conditioned Football Cognition in Humanoid Robots</cite><span translate="no">LARS/LARC 2026</span></li>
+                </ul>
             </section>
 
             <!-- DOCUMENTACIÓN -->
@@ -95,7 +125,7 @@
                 <h2>Documentation</h2>
 
                 <div class="docs-grid">
-                    <a href="Documents/Flashing_NAOs.pdf" target="_blank" class="doc-card">
+                    <a href="Documents/Flashing_NAOs.pdf" target="_blank" rel="noopener" class="doc-card">
                         <h3>Getting Started</h3>
                         <p>Flashing NAOs with Sabana Herons' software</p>
                     </a>
@@ -107,7 +137,7 @@
                 <h2>Open Source Development</h2>
                 <p>We believe that true innovation happens when knowledge is shared. Sabana Herons is deeply committed to Open Source principles, contributing our code and research to the global community. By making our work accessible, we aim to foster collaboration and accelerate the advancement of autonomous robotics worldwide.</p>
 
-                <a href="https://github.com/juanulloa2050/SabanaHerons2026" target="_blank" class="github-btn">
+                <a href="https://github.com/juanulloa2050/SabanaHerons2026" target="_blank" rel="noopener" class="github-btn">
                 View on GitHub
                 </a>
             </section>
@@ -115,19 +145,18 @@
             <!-- GALERÍA HISTÓRICA -->
             <section class="hsl-section project-gallery" aria-labelledby="hsl-gallery-title">
                 <div class="gallery-heading">
-                    <p class="gallery-eyebrow">Archive</p>
                     <h2 id="hsl-gallery-title">HSL Gallery</h2>
                     <p>A collection of moments from previous stages of our Humanoid Soccer League journey.</p>
                 </div>
                 <div class="gallery-grid">
                     <figure class="gallery-item">
-                        <img src="images/HSL4.jpeg">
+                        <img src="images/web/hsl-itandroids-951.webp" srcset="images/web/hsl-itandroids-640.webp 640w, images/web/hsl-itandroids-951.webp 951w" sizes="(max-width: 700px) 84vw, 360px" width="951" height="605" alt="Sabana Herons and ITAndroids members with their flags and robots on the field" loading="lazy">
                     </figure>
                     <figure class="gallery-item">
-                        <img src="images/HSL5.jpeg">
+                        <img src="images/web/hsl-team-1280.webp" srcset="images/web/hsl-team-640.webp 640w, images/web/hsl-team-1280.webp 1280w" sizes="(max-width: 700px) 84vw, 360px" width="1280" height="1872" alt="Sabana Herons team with its flags and NAO robots at a competition" loading="lazy">
                     </figure>
                     <figure class="gallery-item">
-                        <img src="images/HSL6.jpeg">
+                        <img src="images/web/hsl-booster-1080.webp" srcset="images/web/hsl-booster-640.webp 640w, images/web/hsl-booster-1080.webp 1080w" sizes="(max-width: 700px) 84vw, 360px" width="1080" height="760" alt="Two NAO robots in Sabana Herons jerseys next to a Booster humanoid robot" loading="lazy">
                     </figure>
                 </div>
                 <button class="gallery-toggle" type="button" aria-expanded="false">View more photos</button>
@@ -136,19 +165,19 @@
         <footer class="footer">
             <div class="footer-top" id="col1-footer">
                 <div class="footer-col" id="col12-footer">
-                    <img src="images/LogoCompleto.png" alt="Full Logo" class="footer-logo">
-                    <img src="images/logoUnisabana.png" alt="Logo Unisabana" id="logoUnisabana">
+                    <img src="images/web/logo-full-320.webp" alt="Applied Robotics Research Seedbed, Universidad de La Sabana" class="footer-logo" width="160" height="160" loading="lazy">
+                    <img src="images/logoUnisabana.png" alt="Universidad de La Sabana, Faculty of Engineering" id="logoUnisabana" width="200" height="82" loading="lazy">
                 </div>
                 <div id="footer-contactLocation">
-                    <div class="footer-col" id="col23-footer">
+                    <div class="footer-col footer-info">
                         <h3>Contact Details</h3>
-                        <p>Email: <a href="mailto:jorge.castellanos@unisabana.edu.co">jorge.castellanos@unisabana.edu.co</a></p>
-                        <a href="https://www.instagram.com/applied_robotics_unisabana?igsh=b2ZmeTJqb3Zyenk="><span class="icon"><img src="images/instagram.png" alt="IG" id="instagram"></span></a>
+                        <p><span>Email:</span> <a href="mailto:jorge.castellanos@unisabana.edu.co" translate="no">jorge.castellanos@unisabana.edu.co</a></p>
+                        <a href="https://www.instagram.com/applied_robotics_unisabana?igsh=b2ZmeTJqb3Zyenk=" target="_blank" rel="noopener" class="icon"><img src="images/instagram.png" alt="Instagram" id="instagram" width="17" height="17"></a>
                     </div>
 
-                    <div class="footer-col" id="col23-footer">
+                    <div class="footer-col footer-info">
                         <h3>Location</h3>
-                        <p>Campus del Puente del Común,<br>
+                        <p translate="no">Campus del Puente del Común,<br>
                         Km. 7, Autopista Norte de Bogotá.<br>
                         Chía, Cundinamarca, Colombia.
                         </p>
@@ -158,7 +187,7 @@
             <hr class="footer-divider">
             <div class="footer-bottom">
                 <span class="copyright">
-                    This website does not represent Universidad de la sabana and reflects only the views and work of the Applied Robotics Research Seedbed.
+                    This website does not represent Universidad de La Sabana and reflects only the views and work of the Applied Robotics Research Seedbed.
                 </span>
             </div>
         </footer>

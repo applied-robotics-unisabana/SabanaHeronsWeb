@@ -1,47 +1,52 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
     <head>
-        <meta charset="UTF-8" name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>About | Sabana Herons</title>
+        <meta name="description" content="Mission, vision and impact of the Applied Robotics Student Research Seedbed at Universidad de La Sabana.">
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="Sabana Herons">
+        <meta property="og:title" content="About | Sabana Herons">
+        <meta property="og:description" content="Mission, vision and impact of the Applied Robotics Student Research Seedbed at Universidad de La Sabana.">
+        <meta property="og:url" content="https://applied-robotics-unisabana.github.io/SabanaHeronsWeb/about.html">
+        <meta property="og:image" content="https://applied-robotics-unisabana.github.io/SabanaHeronsWeb/images/web/share.jpg">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta name="twitter:card" content="summary_large_image">
         <link rel="icon" href="images/Garza.png" type="image/png">
+        <link rel="preload" href="fonts/libre-franklin-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
         <link rel="stylesheet" type="text/css" href="style.css">
+        <script src="site.js"></script>
     </head>
     <body>
+        <a class="skip-link visually-hidden" href="#content">Skip to content</a>
         <header>
-            <a href="index.html">
-                <h2>
-                    <img src="images/Garza.png" alt="Logo" id="logo"> 
-                    Sabana Herons
-                </h2>
-            </a>
-            <input type="checkbox" id="menu-toggle">
-            <label for="menu-toggle" class="menu-icon">
-                <span></span>
-                <span></span>
-                <span></span>
-            </label>
-            <nav class="nav-links">
+            <a class="brand" href="index.html" translate="no"><img src="images/web/heron-160.webp" alt="" id="logo" width="53" height="53">Sabana Herons</a>
+            <nav class="nav-links" id="site-nav" aria-label="Main">
                 <a href="index.html">Home</a>
-                <a href="about.html">About</a>
+                <a href="about.html" aria-current="page">About</a>
                 <a href="team.html">Team</a>
                 <a href="experiences.html">Experiences</a>
                 <a href="projects.html">Projects</a>
+                <a href="members.html">For members</a>
             </nav>
         </header>
         <main id="mainAbout">
+            <a id="content" tabindex="-1"></a>
             <h1>About Sabana Herons</h1>
             <section id="about-descripcion">
                 <p>Sabana Herons is the Applied Robotics Student Research Seedbed at Universidad de La Sabana. We are a community driven by a passion for technology and a commitment to solving real-world challenges. Through applied research and teamwork, we transform complex theories into functional solutions for the future. </p>
                 <ul>
-                    <li><h3>Advanced Robotics</h3><br>We leverage cutting-edge technologies to push the boundaries of automation. Our projects integrate Robotics, Computer Vision, Artificial Intelligence, and Reinforcement Learning to build intelligent systems capable of adapting to dynamic environments. </li>
-                    <li><h3>Strategic Innovation</h3><br>We are committed to innovation that matters. Our approach goes beyond theory, focusing on developing practical solutions with a tangible impact on industry and society, ensuring that every project delivers real value and technological progress.</li>
-                    <li><h3>Collaborative Team</h3><br>Our strength lies in our diversity. We are a multidisciplinary team uniting students from various engineering fields and backgrounds. We foster a collaborative environment where distinct perspectives converge to solve complex problems creatively. </li>
+                    <li><h2>Advanced Robotics</h2><p>We leverage cutting-edge technologies to push the boundaries of automation. Our projects integrate Robotics, Computer Vision, Artificial Intelligence, and Reinforcement Learning to build intelligent systems capable of adapting to dynamic environments.</p></li>
+                    <li><h2>Strategic Innovation</h2><p>We are committed to innovation that matters. Our approach goes beyond theory, focusing on developing practical solutions with a tangible impact on industry and society, ensuring that every project delivers real value and technological progress.</p></li>
+                    <li><h2>Collaborative Team</h2><p>Our strength lies in our diversity. We are a multidisciplinary team uniting students from various engineering fields and backgrounds. We foster a collaborative environment where distinct perspectives converge to solve complex problems creatively.</p></li>
                 </ul>
             </section>
             <section id="mision-vision">
                 <h2>Our Mission</h2>
-                <p>The mission of the Applied Robotics Student Research Seedbed at Universidad de La Sabana is to develop innovative robotic solutions with tangible impact. This is achieved through robotics, automation, and artificial intelligence projects aimed at addressing the real needs of society, industry, and the environment. The group promotes applied research, hands-on learning, and interdisciplinary work, training students who are committed to innovation and social impact </p>
-                <h2>Our vision</h2>
+                <p>The mission of the Applied Robotics Student Research Seedbed at Universidad de La Sabana is to develop innovative robotic solutions with tangible impact. This is achieved through robotics, automation, and artificial intelligence projects aimed at addressing the real needs of society, industry, and the environment. The group promotes applied research, hands-on learning, and interdisciplinary work, training students who are committed to innovation and social impact.</p>
+                <h2>Our Vision</h2>
                 <p>By 2028, the Applied Robotics Student Research Seedbed at Universidad de La Sabana will consolidate its position as a national benchmark, recognized for the excellence of its technological solutions and the training of comprehensive professionals. We will stand out for transforming the environment through applied research and knowledge transfer, addressing industry and societal challenges with a strong sense of social responsibility.</p>
             </section>
             <section id="about-impacto">
@@ -71,19 +76,19 @@
         <footer class="footer">
             <div class="footer-top" id="col1-footer">
                 <div class="footer-col" id="col12-footer">
-                    <img src="images/LogoCompleto.png" alt="Full Logo" class="footer-logo">
-                    <img src="images/logoUnisabana.png" alt="Logo Unisabana" id="logoUnisabana">
+                    <img src="images/web/logo-full-320.webp" alt="Applied Robotics Research Seedbed, Universidad de La Sabana" class="footer-logo" width="160" height="160" loading="lazy">
+                    <img src="images/logoUnisabana.png" alt="Universidad de La Sabana, Faculty of Engineering" id="logoUnisabana" width="200" height="82" loading="lazy">
                 </div>
                 <div id="footer-contactLocation">
-                    <div class="footer-col" id="col23-footer">
+                    <div class="footer-col footer-info">
                         <h3>Contact Details</h3>
-                        <p>Email: <a href="mailto:jorge.castellanos@unisabana.edu.co">jorge.castellanos@unisabana.edu.co</a></p>
-                        <a href="https://www.instagram.com/applied_robotics_unisabana?igsh=b2ZmeTJqb3Zyenk="><span class="icon"><img src="images/instagram.png" alt="IG" id="instagram"></span></a>
+                        <p><span>Email:</span> <a href="mailto:jorge.castellanos@unisabana.edu.co" translate="no">jorge.castellanos@unisabana.edu.co</a></p>
+                        <a href="https://www.instagram.com/applied_robotics_unisabana?igsh=b2ZmeTJqb3Zyenk=" target="_blank" rel="noopener" class="icon"><img src="images/instagram.png" alt="Instagram" id="instagram" width="17" height="17"></a>
                     </div>
 
-                    <div class="footer-col" id="col23-footer">
+                    <div class="footer-col footer-info">
                         <h3>Location</h3>
-                        <p>Campus del Puente del Común,<br>
+                        <p translate="no">Campus del Puente del Común,<br>
                         Km. 7, Autopista Norte de Bogotá.<br>
                         Chía, Cundinamarca, Colombia.
                         </p>
@@ -93,7 +98,7 @@
             <hr class="footer-divider">
             <div class="footer-bottom">
                 <span class="copyright">
-                    This website does not represent Universidad de la sabana and reflects only the views and work of the Applied Robotics Research Seedbed.
+                    This website does not represent Universidad de La Sabana and reflects only the views and work of the Applied Robotics Research Seedbed.
                 </span>
             </div>
         </footer>

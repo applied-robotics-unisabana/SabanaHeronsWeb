@@ -1,182 +1,171 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
     <head>
-        <meta charset="UTF-8" name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Team | Sabana Herons</title>
+        <meta name="description" content="Students, professors and past members of the Sabana Herons robotics team.">
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="Sabana Herons">
+        <meta property="og:title" content="Team | Sabana Herons">
+        <meta property="og:description" content="Students, professors and past members of the Sabana Herons robotics team.">
+        <meta property="og:url" content="https://applied-robotics-unisabana.github.io/SabanaHeronsWeb/team.html">
+        <meta property="og:image" content="https://applied-robotics-unisabana.github.io/SabanaHeronsWeb/images/web/share.jpg">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta name="twitter:card" content="summary_large_image">
         <link rel="icon" href="images/Garza.png" type="image/png">
+        <link rel="preload" href="fonts/libre-franklin-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
         <link rel="stylesheet" type="text/css" href="style.css">
+        <script src="site.js"></script>
     </head>
     <body>
+        <a class="skip-link visually-hidden" href="#content">Skip to content</a>
         <header>
-            <a href="index.html">
-                <h2>
-                    <img src="images/Garza.png" alt="Logo" id="logo"> 
-                    Sabana Herons
-                </h2>
-            </a>
-            <input type="checkbox" id="menu-toggle">
-            <label for="menu-toggle" class="menu-icon">
-                <span></span>
-                <span></span>
-                <span></span>
-            </label>
-            <nav class="nav-links">
+            <a class="brand" href="index.html" translate="no"><img src="images/web/heron-160.webp" alt="" id="logo" width="53" height="53">Sabana Herons</a>
+            <nav class="nav-links" id="site-nav" aria-label="Main">
                 <a href="index.html">Home</a>
                 <a href="about.html">About</a>
-                <a href="team.html">Team</a>
+                <a href="team.html" aria-current="page">Team</a>
                 <a href="experiences.html">Experiences</a>
                 <a href="projects.html">Projects</a>
+                <a href="members.html">For members</a>
             </nav>
         </header>
         <main id="mainTeam">
+            <a id="content" tabindex="-1"></a>
             <h1>Meet Our Team</h1>
             <section id="team-general">
-                <img src="images/team.png" alt="Team">
-                <p>Behind every breakthrough, a member of our crew is involved. The team is not only focused on deploying solutions to industrial constraints, but in applying their passion and knowldege to  different scopes of society. 
-                    Diversity is our strength: From mechanical engineers to data scientist, each member provides an insighftull perspective to innovation and desing of each solution. Led by faculty mentors, the combination between academic excellence and creativity creates a new mosaic in which problems are not seen as obstacles, but as steps to our ambitious projects of life.</p>
+                <img src="images/web/team-1280.webp" srcset="images/web/team-640.webp 640w, images/web/team-1280.webp 1280w" sizes="(max-width: 1180px) 70vw, 620px" width="1280" height="908" alt="Sabana Herons members with the university and seedbed flags and their NAO robots at RoboCup" fetchpriority="high">
+                <p>Behind every breakthrough, a member of our crew is involved. The team is not only focused on deploying solutions to industrial constraints, but in applying their passion and knowledge to different scopes of society. 
+                    Diversity is our strength: From mechanical engineers to data scientists, each member provides an insightful perspective to innovation and design of each solution. Led by faculty mentors, the combination between academic excellence and creativity creates a new mosaic in which problems are not seen as obstacles, but as steps to our ambitious projects of life.</p>
             </section>
             <section id="team-personas">
                 <h2>Team Members</h2>
                 <div>
-                    <a href="https://www.linkedin.com/in/jorge-castellanos-2528bb75/">
-                        <article>
-                            <img src="images/members/Jorge.jpeg">
-                            <h3>Jorge Alberto Castellanos</h3>
-                            <p class="rol">Faculty Advisor</p>
-                            <p class="carrera">Professor, Faculty of Engineering</p>
-                        </article>
-                    </a>
-                    <a href="https://www.linkedin.com/in/juan-um/">
-                        <article>
-                            <img src="images/members/Sebastian.jpg">
-                            <h3>Juan Sebastian Ulloa</h3>
-                            <p class="rol">Team Leader </p>
-                            <p class="carrera">Mechanical Engineering & Computer Engineering Student</p>
-                        </article>
-                    </a>
-                    <a href="">
-                        <article>
-                            <img src="images/members/luis.jpeg">
-                            <h3>Luis Alejandro Gonzalez</h3>
-                            <p class="rol">Team Member</p>
-                            <p class="carrera">Mechanical Engineering Student</p>
-                        </article>
-                    </a>
-                    <a href="https://www.linkedin.com/in/laura-maria-franco-ulloa-28a297384/">
-                        <article>
-                            <img src="images/members/Laura.jpeg">
-                            <h3>Laura Maria Franco</h3>
-                            <p class="rol">Team Member</p>
-                            <p class="carrera">Mechanical Engineering & Computer Engineering Student</p>
-                        </article>
-                    </a>
-                    <a href="https://www.linkedin.com/in/juan-diego-villalobos-chaut%C3%A1-934426352">
-                        <article>
-                            <img src="images/members/JuanDiego.jpeg">
-                            <h3>Juan Diego Villalobos</h3>
-                            <p class="rol">Team Member</p>
-                            <p class="carrera">Design and Innovation Engineering & Mechanical Engineering Student</p>
-                        </article>
-                    </a>
-                    <a href="https://www.linkedin.com/in/thal%C3%ADa-herrera-rom%C3%A1n-9004202aa/">
-                        <article>
-                            <img src="images/members/thalia.jpg">
-                            <h3>Thalia Herrera</h3>
-                            <p class="rol">Team Member</p>
-                            <p class="carrera">Design and Innovation Engineering & Mechanical Engineering Student</p>
-                        </article>
-                    </a>
-                    <a href="https://www.linkedin.com/in/bryam-diaz/">
-                        <article>
-                            <img src="images/members/Bryam.jpeg">
-                            <h3>Bryam Steven Diaz</h3>
-                            <p class="rol">Team Member</p>
-                            <p class="carrera">Computer Engineering Student</p>
-                        </article>
-                    </a>
-                    <a href="https://www.linkedin.com/in/gabriel-jos%C3%A9-torres-cuellar-a17492212/">
-                        <article>
-                            <img src="images/members/gabriel.jpg">
-                            <h3>Gabriel Jose Torres</h3>
-                            <p class="rol">Team Member</p>
-                            <p class="carrera">Mechanical Engineering Student</p>
-                        </article>
-                    </a>
-                    <a href="https://github.com/rafaelsava">
-                        <article>
-                            <img src="images/members/rafa.jpeg">
-                            <h3>Rafael Andres Salcedo</h3>
-                            <p class="rol">Team Member</p>
-                            <p class="carrera">Computer Engineering Student</p>
-                        </article>
-                    </a>
-                    <a href="">
-                        <article>
-                            <img src="images/members/josaed.jpeg">
-                            <h3>Josaed Felipe Anaya</h3>
-                            <p class="rol">Team Member</p>
-                            <p class="carrera">Mechanical Engineering Student</p>
-                        </article>
-                    </a>
-                    <a href="">
-                        <article>
-                            <img src="images/members/mario.jpeg">
-                            <h3>Luis Mario Ramirez</h3>
-                            <p class="rol">Team Member</p>
-                            <p class="carrera">Computer Engineering Student</p>
-                        </article>
-                    </a>
-                    <a href="">
-                        <article>
-                            <img src="images/members/benjamin.jpeg">
-                            <h3>Benjamin Lloveras</h3>
-                            <p class="rol">Team Member</p>
-                            <p class="carrera">Mechanical Engineering Student</p>
-                        </article>
-                    </a>
-                    <a href="https://www.linkedin.com/in/andresazcona">
-                        <article>
-                            <img src="images/members/andres.jpeg">
-                            <h3>Andres Felipe Azcona</h3>
-                            <p class="rol">Team Member</p>
-                            <p class="carrera">Computer Engineering Student</p>
-                        </article>
-                    </a>
+                    <article>
+                        <img src="images/web/member-jorge.webp" alt="" width="128" height="128" loading="lazy">
+                        <h3 translate="no">Jorge Alberto Castellanos</h3>
+                        <p class="rol">Faculty Advisor</p>
+                        <p class="carrera">Professor, Faculty of Engineering</p>
+                        <p class="profile-links"><a href="https://www.linkedin.com/in/jorge-castellanos-2528bb75/" target="_blank" rel="noopener" translate="no" aria-label="LinkedIn: Jorge Alberto Castellanos"><img src="images/linkedin.svg" alt="" width="18" height="18">LinkedIn</a></p>
+                    </article>
+                    <article>
+                        <img src="images/web/member-sebastian.webp" alt="" width="128" height="128" loading="lazy">
+                        <h3 translate="no">Juan Sebastian Ulloa</h3>
+                        <p class="rol">Team Leader</p>
+                        <p class="carrera">Mechanical Engineering &amp; Computer Engineering Student</p>
+                        <p class="profile-links"><a href="https://www.linkedin.com/in/juan-um/" target="_blank" rel="noopener" translate="no" aria-label="LinkedIn: Juan Sebastian Ulloa"><img src="images/linkedin.svg" alt="" width="18" height="18">LinkedIn</a></p>
+                    </article>
+                    <article>
+                        <img src="images/web/member-luis.webp" alt="" width="128" height="128" loading="lazy">
+                        <h3 translate="no">Luis Alejandro Gonzalez</h3>
+                        <p class="rol">Team Member</p>
+                        <p class="carrera">Mechanical Engineering Student</p>
+                    </article>
+                    <article>
+                        <img src="images/web/member-laura.webp" alt="" width="128" height="128" loading="lazy">
+                        <h3 translate="no">Laura Maria Franco</h3>
+                        <p class="rol">Team Member</p>
+                        <p class="carrera">Mechanical Engineering &amp; Computer Engineering Student</p>
+                        <p class="profile-links"><a href="https://www.linkedin.com/in/laura-maria-franco-ulloa-28a297384/" target="_blank" rel="noopener" translate="no" aria-label="LinkedIn: Laura Maria Franco"><img src="images/linkedin.svg" alt="" width="18" height="18">LinkedIn</a></p>
+                    </article>
+                    <article>
+                        <img src="images/web/member-juandiego.webp" alt="" width="128" height="128" loading="lazy">
+                        <h3 translate="no">Juan Diego Villalobos</h3>
+                        <p class="rol">Team Member</p>
+                        <p class="carrera">Design and Innovation Engineering &amp; Mechanical Engineering Student</p>
+                        <p class="profile-links"><a href="https://www.linkedin.com/in/juan-diego-villalobos-chaut%C3%A1-934426352" target="_blank" rel="noopener" translate="no" aria-label="LinkedIn: Juan Diego Villalobos"><img src="images/linkedin.svg" alt="" width="18" height="18">LinkedIn</a></p>
+                    </article>
+                    <article>
+                        <img src="images/web/member-thalia.webp" alt="" width="128" height="128" loading="lazy">
+                        <h3 translate="no">Thalia Herrera</h3>
+                        <p class="rol">Team Member</p>
+                        <p class="carrera">Design and Innovation Engineering &amp; Mechanical Engineering Student</p>
+                        <p class="profile-links"><a href="https://www.linkedin.com/in/thal%C3%ADa-herrera-rom%C3%A1n-9004202aa/" target="_blank" rel="noopener" translate="no" aria-label="LinkedIn: Thalia Herrera"><img src="images/linkedin.svg" alt="" width="18" height="18">LinkedIn</a></p>
+                    </article>
+                    <article>
+                        <img src="images/web/member-bryam.webp" alt="" width="128" height="128" loading="lazy">
+                        <h3 translate="no">Bryam Steven Diaz</h3>
+                        <p class="rol">Team Member</p>
+                        <p class="carrera">Computer Engineering Student</p>
+                        <p class="profile-links"><a href="https://www.linkedin.com/in/bryam-diaz/" target="_blank" rel="noopener" translate="no" aria-label="LinkedIn: Bryam Steven Diaz"><img src="images/linkedin.svg" alt="" width="18" height="18">LinkedIn</a></p>
+                    </article>
+                    <article>
+                        <img src="images/web/member-gabriel.webp" alt="" width="128" height="128" loading="lazy">
+                        <h3 translate="no">Gabriel Jose Torres</h3>
+                        <p class="rol">Team Member</p>
+                        <p class="carrera">Mechanical Engineering Student</p>
+                        <p class="profile-links"><a href="https://www.linkedin.com/in/gabriel-jos%C3%A9-torres-cuellar-a17492212/" target="_blank" rel="noopener" translate="no" aria-label="LinkedIn: Gabriel Jose Torres"><img src="images/linkedin.svg" alt="" width="18" height="18">LinkedIn</a></p>
+                    </article>
+                    <article>
+                        <img src="images/web/member-rafa.webp" alt="" width="128" height="128" loading="lazy">
+                        <h3 translate="no">Rafael Andres Salcedo</h3>
+                        <p class="rol">Team Member</p>
+                        <p class="carrera">Computer Engineering Student</p>
+                        <p class="profile-links"><a href="https://github.com/rafaelsava" target="_blank" rel="noopener" translate="no" aria-label="GitHub: Rafael Andres Salcedo"><img src="images/github.svg" alt="" width="18" height="18">GitHub</a></p>
+                    </article>
+                    <article>
+                        <img src="images/web/member-josaed.webp" alt="" width="128" height="128" loading="lazy">
+                        <h3 translate="no">Josaed Felipe Anaya</h3>
+                        <p class="rol">Team Member</p>
+                        <p class="carrera">Mechanical Engineering Student</p>
+                    </article>
+                    <article>
+                        <img src="images/web/member-mario.webp" alt="" width="128" height="128" loading="lazy">
+                        <h3 translate="no">Luis Mario Ramirez</h3>
+                        <p class="rol">Team Member</p>
+                        <p class="carrera">Computer Engineering Student</p>
+                    </article>
+                    <article>
+                        <img src="images/web/member-benjamin.webp" alt="" width="128" height="128" loading="lazy">
+                        <h3 translate="no">Benjamin Lloveras</h3>
+                        <p class="rol">Team Member</p>
+                        <p class="carrera">Mechanical Engineering Student</p>
+                    </article>
+                    <article>
+                        <img src="images/web/member-andres.webp" alt="" width="128" height="128" loading="lazy">
+                        <h3 translate="no">Andres Felipe Azcona</h3>
+                        <p class="rol">Team Member</p>
+                        <p class="carrera">Computer Engineering Student</p>
+                        <p class="profile-links"><a href="https://www.linkedin.com/in/andresazcona" target="_blank" rel="noopener" translate="no" aria-label="LinkedIn: Andres Felipe Azcona"><img src="images/linkedin.svg" alt="" width="18" height="18">LinkedIn</a></p>
+                    </article>
                 </div>
             </section>
             <section id="team-legacy" aria-labelledby="legacy-title">
                 <div class="legacy-heading">
-                    <p class="legacy-eyebrow">Our legacy</p>
                     <h2 id="legacy-title">Past Members</h2>
                     <p>The work of Sabana Herons is also built on the commitment, ideas, and guidance of the people who have been part of the seedbed along the way.</p>
                 </div>
-                <div class="legacy-members">
-                    <a class="legacy-card" href="https://www.unisabana.edu.co/programas/unidades-academicas/facultad-de-ingenieria/nuestro-equipo/claudia-lorena-garzon-castro">
-                        <img class="legacy-photo" src="images/members/Claudia.png" alt="Claudia Lorena Garzon">
-                        <span class="legacy-member-info">
-                            <span class="legacy-name">Claudia Lorena Garzon</span>
-                            <span class="legacy-role">Former Faculty Advisor</span>
-                        </span>
-                    </a>
-                </div>
+                <!-- One <li> per person. Years and main contribution each go in their own <p> under the role. -->
+                <ul class="legacy-list">
+                    <li>
+                        <img src="images/web/member-claudia.webp" alt="" width="72" height="72" loading="lazy">
+                        <div>
+                            <h3 translate="no">Claudia Lorena Garzon</h3>
+                            <p>Former Faculty Advisor</p>
+                        </div>
+                        <p class="profile-links"><a href="https://www.unisabana.edu.co/programas/unidades-academicas/facultad-de-ingenieria/nuestro-equipo/claudia-lorena-garzon-castro" target="_blank" rel="noopener">University profile</a></p>
+                    </li>
+                </ul>
             </section>
         </main>
         <footer class="footer">
             <div class="footer-top" id="col1-footer">
                 <div class="footer-col" id="col12-footer">
-                    <img src="images/LogoCompleto.png" alt="Full Logo" class="footer-logo">
-                    <img src="images/logoUnisabana.png" alt="Logo Unisabana" id="logoUnisabana">
+                    <img src="images/web/logo-full-320.webp" alt="Applied Robotics Research Seedbed, Universidad de La Sabana" class="footer-logo" width="160" height="160" loading="lazy">
+                    <img src="images/logoUnisabana.png" alt="Universidad de La Sabana, Faculty of Engineering" id="logoUnisabana" width="200" height="82" loading="lazy">
                 </div>
                 <div id="footer-contactLocation">
-                    <div class="footer-col" id="col23-footer">
+                    <div class="footer-col footer-info">
                         <h3>Contact Details</h3>
-                        <p>Email: <a href="mailto:jorge.castellanos@unisabana.edu.co">jorge.castellanos@unisabana.edu.co</a></p>
-                        <a href="https://www.instagram.com/applied_robotics_unisabana?igsh=b2ZmeTJqb3Zyenk="><span class="icon"><img src="images/instagram.png" alt="IG" id="instagram"></span></a>
+                        <p><span>Email:</span> <a href="mailto:jorge.castellanos@unisabana.edu.co" translate="no">jorge.castellanos@unisabana.edu.co</a></p>
+                        <a href="https://www.instagram.com/applied_robotics_unisabana?igsh=b2ZmeTJqb3Zyenk=" target="_blank" rel="noopener" class="icon"><img src="images/instagram.png" alt="Instagram" id="instagram" width="17" height="17"></a>
                     </div>
 
-                    <div class="footer-col" id="col23-footer">
+                    <div class="footer-col footer-info">
                         <h3>Location</h3>
-                        <p>Campus del Puente del Común,<br>
+                        <p translate="no">Campus del Puente del Común,<br>
                         Km. 7, Autopista Norte de Bogotá.<br>
                         Chía, Cundinamarca, Colombia.
                         </p>
@@ -186,7 +175,7 @@
             <hr class="footer-divider">
             <div class="footer-bottom">
                 <span class="copyright">
-                    This website does not represent Universidad de la sabana and reflects only the views and work of the Applied Robotics Research Seedbed.
+                    This website does not represent Universidad de La Sabana and reflects only the views and work of the Applied Robotics Research Seedbed.
                 </span>
             </div>
         </footer>

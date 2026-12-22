@@ -14,7 +14,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (applicationsConfig.isOpen) {
     if (status) status.hidden = true;
     button.addEventListener("click", () => {
-      window.location.href = applicationsConfig.testUrl;
+      window.open(applicationsConfig.testUrl, "_blank", "noopener");
     });
   } else {
     button.addEventListener("click", () => {
