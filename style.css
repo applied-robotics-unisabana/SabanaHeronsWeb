@@ -29,9 +29,6 @@
     --line: #dde3eb;
     --on-dark: #b9cae0;
 
-    --radius: 8px;
-    --radius-small: 5px;
-
     scroll-padding-top: 90px;
 }
 
@@ -168,7 +165,6 @@ header {
     height: 44px;
     padding: 0 10px;
     border: 1px solid transparent;
-    border-radius: var(--radius-small);
     background-color: transparent;
     color: var(--dark-blue);
     font: inherit;
@@ -204,7 +200,6 @@ header {
     margin: 0;
     padding: 18px 20px;
     border: 1px solid var(--medium-light-blue);
-    border-radius: var(--radius);
     color: var(--dark-gray);
     font-size: 1rem;
 
@@ -225,7 +220,6 @@ header {
         width: 44px;
         height: 44px;
         border: 1px solid var(--medium-light-blue);
-        border-radius: var(--radius-small);
         background-color: white;
         color: var(--dark-blue);
         font: inherit;
@@ -338,7 +332,7 @@ header {
 
 .footer-top {
   display: flex;
-  justify-content: flex-start;
+  justify-content: center;
   align-items: flex-start;
   gap: 60px;
   margin-bottom: 20px;
@@ -405,7 +399,6 @@ header {
   width: 35px;
   height: 35px;
   border: 1px solid white;
-  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -536,7 +529,6 @@ header {
 
 #portada > img {
     width: 50%;
-    border-radius: var(--radius);
     object-fit: cover;
 }
 
@@ -563,7 +555,6 @@ header {
     margin-top: 10px;
     padding-block: 10px;
     max-width: 210px;
-    border-radius: var(--radius-small);
     text-align: center;
     color: white;
     background-color: var(--dark-blue);
@@ -612,7 +603,6 @@ header {
     box-sizing: border-box;
     height: 100%;
     border: 1px solid var(--line);
-    border-radius: var(--radius);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -623,7 +613,6 @@ header {
     width: 54px;
     height: 54px;
     background-color: rgb(225, 232, 238);
-    border-radius: var(--radius);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -668,7 +657,6 @@ header {
 
 .applications-content {
   padding: 40px 45px;
-  border-radius: var(--radius);
   background-color: var(--surface);
   color: var(--dark-gray);
   text-align: center;
@@ -703,7 +691,6 @@ header {
   margin: 24px 0 0;
   padding: 7px 13px;
   border: 1px solid rgba(1, 32, 91, 0.2);
-  border-radius: var(--radius);
   color: var(--light-gray);
   font-size: 0.958rem;
   font-weight: 600;
@@ -715,7 +702,6 @@ header {
   margin-top: 20px;
   padding: 12px 25px;
   border: 0;
-  border-radius: var(--radius-small);
   background-color: var(--dark-blue);
   color: white;
   cursor: pointer;
@@ -735,7 +721,6 @@ header {
   width: min(90vw, 560px);
   padding: 0;
   border: 0;
-  border-radius: var(--radius);
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.25);
 }
 
@@ -939,7 +924,6 @@ header {
 #about-descripcion li {
   background-color: var(--surface);
   padding: 30px 25px;
-  border-radius: var(--radius);
   flex: 1;
   border: 1px solid var(--line);
   font-size: 1.125rem;
@@ -959,7 +943,6 @@ header {
 #mision-vision {
   background-color: var(--light-blue);
   padding: 50px 60px;
-  border-radius: var(--radius);
   margin-bottom: 80px;
 }
 
@@ -998,7 +981,6 @@ header {
 #about-impacto article div {
   background-color: var(--surface);
   padding: 35px 45px;
-  border-radius: var(--radius);
   min-width: 180px;
   border: 1px solid var(--line);
 }
@@ -1061,7 +1043,6 @@ header {
 #team-general img {
   width: 60%;
   max-width: 620px;
-  border-radius: var(--radius);
   background-color: var(--surface);
 }
 
@@ -1082,32 +1063,40 @@ header {
 
 #team-personas > div{
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 35px;
+  --columns: 4;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  gap: 32px;
   margin-bottom: 80px;
 }
 
 /* Tarjetas */
 
 #team-personas article {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  /* Photo, name, role, degree and links share their lines across a row */
+  display: grid;
+  grid-row: span 5;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  justify-items: center;
   background-color: var(--surface);
   padding: 30px 25px;
-  border-radius: var(--radius);
   border: 1px solid var(--line);
   text-align: center;
   transition: border-color 0.2s ease;
+}
+
+/* The advisor stands alone above even rows of students */
+#team-personas .advisor {
+  grid-column: 1 / -1;
+  justify-self: center;
+  box-sizing: border-box;
+  width: calc((100% - 32px * (var(--columns) - 1)) / var(--columns));
 }
 
 #team-personas article:hover {
   border-color: var(--medium-light-blue);
 }
 
-#team-personas article > img {
-  border-radius: 100%;
-}
 
 /* Nombre */
 
@@ -1161,6 +1150,16 @@ header {
   #team-legacy {
     padding: 35px 25px;
   }
+
+  #team-personas > div { --columns: 3; }
+}
+
+@media (max-width: 900px) {
+  #team-personas > div { --columns: 2; }
+}
+
+@media (max-width: 600px) {
+  #team-personas > div { --columns: 1; }
 }
 
 /* ------------------------------------------------------------------------------------------- */
@@ -1238,7 +1237,6 @@ header {
 
   color: white;
   background-color: var(--dark-blue);
-  border-radius: var(--radius-small);
 
   transition: background-color 0.2s ease;
 }
@@ -1353,7 +1351,6 @@ header {
 .gallery-item {
   margin: 0;
   overflow: hidden;
-  border-radius: var(--radius);
   background-color: var(--surface);
   border: 1px solid var(--line);
 }
@@ -1375,7 +1372,6 @@ header {
   margin: 30px auto 0;
   padding: 12px 26px;
   border: 0;
-  border-radius: var(--radius-small);
   background-color: var(--dark-blue);
   color: white;
   cursor: pointer;
@@ -1397,7 +1393,6 @@ header {
 .light-bg {
   background-color: var(--surface);
   padding: 50px 40px;
-  border-radius: var(--radius);
 }
 
 /* Documentation */
@@ -1412,7 +1407,6 @@ header {
 .doc-card {
   background-color: white;
   padding: 30px 25px;
-  border-radius: var(--radius);
   text-decoration: none;
   border: 1px solid var(--line);
   transition: border-color 0.2s ease;
@@ -1442,7 +1436,6 @@ header {
   display: inline-block;
   margin-top: 30px;
   padding: 12px 32px;
-  border-radius: var(--radius);
   text-decoration: none;
   font-size: 1.167rem;
   font-weight: 500;
@@ -1519,9 +1512,6 @@ header {
   border-bottom: 1px solid var(--line);
 }
 
-.legacy-list img {
-  border-radius: 50%;
-}
 
 .legacy-list h3 {
   margin: 0;
@@ -1586,27 +1576,41 @@ header {
 }
 
 .experience-card {
-  display: flex;
-  flex-direction: column;
-  padding: 30px 32px;
+  /* Both cards of a row share these seven lines, so titles, results and links line up */
+  display: grid;
+  grid-row: span 7;
+  grid-template-rows: subgrid;
+  row-gap: 0;
   border: 1px solid var(--line);
-  border-radius: var(--radius);
   overflow: hidden;
+}
+
+.experience-card > :not(.place) {
+  margin-inline: 32px;
 }
 
 .experience-card--wide {
   grid-column: 1 / -1;
 }
 
+.place {
+  display: block;
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-bottom: 6px solid var(--place);
+}
+
 .experience-card h2 {
-  margin: 0 0 6px;
+  align-self: end;
+  margin-block: 26px 6px;
   font-size: 1.667rem;
   line-height: 1.25;
   color: var(--dark-blue);
 }
 
 .experience-card p {
-  margin: 0 0 18px;
+  margin-block: 0 18px;
   color: var(--light-gray);
   font-size: 1.125rem;
   line-height: 1.6;
@@ -1630,13 +1634,13 @@ header {
 
 /* The result is the loudest line of the card: edge to edge, right under the title */
 
-.experience-card .result {
+.experience-card > .result {
   display: flex;
   align-items: center;
   gap: 16px;
-  margin: 0 -32px 22px;
+  margin: 0 0 22px;
   padding: 16px 32px;
-  background-color: var(--light-blue);
+  background-color: color-mix(in srgb, var(--place) 18%, white);
   color: var(--dark-blue);
   font-size: 1.063rem;
   line-height: 1.35;
@@ -1649,7 +1653,7 @@ header {
   line-height: 1.2;
 }
 
-.experience-card .result--podium {
+.experience-card > .result--podium {
   background-color: var(--dark-blue);
   color: white;
 }
@@ -1662,7 +1666,8 @@ header {
   background: url(images/medal.svg) center / contain no-repeat;
 }
 
-.high-contrast .result:not(.result--podium) {
+.high-contrast .experience-card > .result:not(.result--podium) {
+  background-color: white;
   border-block: 2px solid var(--dark-blue);
 }
 
@@ -1683,19 +1688,49 @@ header {
   content: ", ";
 }
 
-.experience-card .topics {
-  margin-top: auto;
+.card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 28px;
+}
+
+.experience-card .card-links {
+  align-self: end;
+  margin-block: 10px 16px;
+  font-size: 1.063rem;
+}
+
+.card-links a,
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--medium-dark-blue);
+  font-weight: 600;
 }
 
 .text-link {
   align-self: flex-start;
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
   margin-top: 8px;
-  color: var(--medium-dark-blue);
   font-size: 1.063rem;
-  font-weight: 600;
+}
+
+@media (min-width: 901px) {
+  /* The one full-width card is the axis of the page */
+  .experience-card--wide {
+    justify-items: center;
+    text-align: center;
+  }
+
+  .experience-card--wide > .result {
+    justify-self: stretch;
+    justify-content: center;
+  }
+
+  .experience-card--wide > .summary {
+    max-width: 760px;
+    text-wrap: balance;
+  }
 }
 
 /* Papers */
@@ -1815,7 +1850,6 @@ header {
   width: 100%;
   height: 420px;
   object-fit: cover;
-  border-radius: var(--radius);
 }
 
 .photo-pair img + img {
@@ -1837,6 +1871,20 @@ header {
 }
 
 /* For members */
+
+.resources {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 50px 60px;
+  max-width: 1100px;
+  margin-inline: auto;
+}
+
+.resources h2 {
+  margin: 0 0 20px;
+  color: var(--dark-blue);
+  font-size: 1.875rem;
+}
 
 .resource-list {
   margin: 0;
@@ -1891,7 +1939,6 @@ header {
   width: 100%;
   height: 380px;
   object-fit: cover;
-  border-radius: var(--radius);
   scroll-snap-align: center;
 }
 
@@ -1901,7 +1948,6 @@ header {
   width: 44px;
   height: 44px;
   border: 0;
-  border-radius: 50%;
   background-color: var(--dark-blue);
   color: white;
   font-size: 1.25rem;
@@ -1936,7 +1982,6 @@ header {
   content: "";
   width: 11px;
   height: 11px;
-  border-radius: 50%;
   background-color: var(--medium-light-blue);
 }
 
@@ -1951,7 +1996,8 @@ header {
 @media (max-width: 900px) {
   .experiences-grid,
   .contributions,
-  .photo-pair {
+  .photo-pair,
+  .resources {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -2003,8 +2049,9 @@ header {
 
 @media (max-width: 600px) {
   #mision-vision { padding: 24px; margin-bottom: 50px; }
-  .experience-card { padding: 24px 20px; }
-  .experience-card .result { margin-inline: -20px; padding-inline: 20px; }
+  .experience-card > :not(.place, .result) { margin-inline: 20px; }
+  .experience-card > .result { padding-inline: 20px; }
+  .place { height: 116px; }
   .legacy-list li { grid-template-columns: 56px 1fr; }
   .legacy-list .profile-links { grid-column: 2; justify-content: flex-start; }
 }
