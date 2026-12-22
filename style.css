@@ -1,6 +1,19 @@
 /* ------------------------------------------------------------------------------------------- */
 /* General */
 
+/* Edges of the elastic lines and switches: registered so that each one moves at its own speed */
+@property --left {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --right {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
 @font-face {
   font-family: 'Libre Franklin';
   src: url(fonts/libre-franklin-latin-wght-normal.woff2) format('woff2');
@@ -36,6 +49,12 @@
     scroll-padding-top: 90px;
 }
 
+/* The web font has no Asian characters: each language names the fonts of its own script */
+:lang(zh-Hans) { font-family: 'Libre Franklin', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', 'Noto Sans CJK SC', sans-serif; }
+:lang(ja) { font-family: 'Libre Franklin', 'Hiragino Sans', 'Yu Gothic', Meiryo, 'Noto Sans JP', 'Noto Sans CJK JP', sans-serif; }
+:lang(ko) { font-family: 'Libre Franklin', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', 'Noto Sans CJK KR', sans-serif; word-break: keep-all; }
+:lang(de) { hyphens: auto; hyphenate-limit-chars: 10 4 4; }
+
 /* Reading option, set by site.js */
 :root.high-contrast {
     --dark-blue: #001440;
@@ -54,6 +73,10 @@
 body {
     margin: 0px;
     overflow-wrap: break-word;
+}
+
+p {
+    text-wrap: pretty;
 }
 
 img {
@@ -133,6 +156,7 @@ header {
 }
 
 .nav-links {
+    position: relative;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -170,6 +194,18 @@ header {
     a[aria-current]::after {
         scale: 1;
     }
+
+    &.lined a::after {
+        content: none;
+    }
+}
+
+.nav-line {
+    position: absolute;
+    inset-inline: 0;
+    border-bottom: 3px solid var(--dark-blue);
+    clip-path: inset(0 var(--right) 0 var(--left));
+    pointer-events: none;
 }
 
 .header-tools {
@@ -323,11 +359,12 @@ header {
         cursor: pointer;
 
         &::before {
+            --left: 2px;
+            --right: 20px;
             content: "";
             display: block;
-            width: 14px;
-            height: 14px;
-            margin: 2px;
+            height: 100%;
+            clip-path: inset(2px var(--right) 2px var(--left));
             background-color: var(--dark-blue);
         }
 
@@ -336,7 +373,8 @@ header {
         }
 
         &:checked::before {
-            translate: 18px 0;
+            --left: 20px;
+            --right: 2px;
             background-color: white;
         }
     }
@@ -428,7 +466,8 @@ header {
             background-color: var(--light-blue);
         }
 
-        a::after {
+        a::after,
+        .nav-line {
             display: none;
         }
     }
@@ -532,6 +571,7 @@ header {
 
 #col12-footer {
   display: flex;
+  flex: none;
   flex-direction: row;
   justify-content: center;
   align-items: center;
@@ -630,6 +670,7 @@ header {
   }
 
   #col12-footer {
+    max-width: none;
     margin-inline: 0px;
   }
 
@@ -1312,7 +1353,7 @@ header {
 
   #team-general img {
     width: 70%;
-    min-width: 280px;
+    min-width: min(280px, 100%);
   }
 
   #mainTeam > h1 {
@@ -1567,7 +1608,7 @@ header {
 
 .docs-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
   gap: 30px;
   margin-top: 40px;
 }
@@ -1852,6 +1893,11 @@ header {
 
 .topics li:not(:last-child)::after {
   content: ", ";
+}
+
+:lang(zh-Hans) .topics li:not(:last-child)::after,
+:lang(ja) .topics li:not(:last-child)::after {
+  content: "、";
 }
 
 .card-links {
@@ -2236,13 +2282,37 @@ header {
     }
 }
 
-/* Press: sinks at once, springs back on release */
+@keyframes surface {
+    from { opacity: 0; }
+}
+
+@keyframes roll-in {
+    from {
+        translate: 0 calc(var(--step) * 100%);
+        filter: blur(3px);
+    }
+}
+
+@keyframes roll-out {
+    from { opacity: 1; }
+}
+
+/* Press: sinks and leans at once, springs back on release */
 
 @media (prefers-reduced-motion: no-preference) {
     :is(.tool, .menu-button, .applications-button, .applications-modal a, .applications-modal-close,
         .gallery-toggle, .github-btn, .project-text a, #portada a, .carousel-btn, .carousel-dots button,
-        .reading-panel button, .viewer button, #learn-more a, .doc-card, .photo) {
-        transition: scale var(--spring);
+        .reading-panel button, .viewer button, #learn-more a, .doc-card, .photo img) {
+        transform: perspective(600px);
+        transition: scale var(--spring), transform var(--spring);
+    }
+
+    /* The angles come from where it is pressed (site.js) */
+    :is(.tool, .menu-button, .applications-button, .applications-modal a, .applications-modal-close,
+        .gallery-toggle, .github-btn, .project-text a, #portada a, .carousel-btn,
+        .reading-panel button, .viewer button, #learn-more a, .doc-card):active:not(:disabled),
+    .photo:active img {
+        transform: perspective(600px) rotateX(var(--lean-x, 0deg)) rotateY(var(--lean-y, 0deg));
     }
 
     :is(.tool, .menu-button, .applications-button, .applications-modal a, .applications-modal-close,
@@ -2252,16 +2322,17 @@ header {
         transition-duration: 60ms;
     }
 
-    :is(#learn-more a, .doc-card, .photo):active {
+    :is(#learn-more a, .doc-card):active,
+    .photo:active img {
         scale: .98;
         transition-duration: 60ms;
     }
 
     /* A share of the size, as these are large */
-    :is(#learn-more a, .doc-card, .photo):active::after {
+    :is(#learn-more a, .doc-card):active::after {
         content: "";
         position: absolute;
-        inset: -1.1%;
+        inset: -10%;
     }
 
     /* Keeps the pressed edge under the pointer, so a click near it still counts.
@@ -2271,16 +2342,45 @@ header {
         .reading-panel button, .viewer button):active:not(:disabled, [aria-current])::after {
         content: "";
         position: absolute;
-        inset: -9px;
+        inset: -18px;
     }
 
     .menu-button span {
         transition: translate var(--spring), rotate var(--spring), opacity var(--out);
     }
 
-    .nav-links a::after,
+    .nav-links a::after {
+        transition: scale var(--spring);
+    }
+
+    .nav-line,
     .reading-panel input::before {
-        transition: scale var(--spring), translate var(--spring);
+        transition: --left 160ms ease-out, --right var(--spring);
+    }
+
+    .nav-line.forward,
+    .reading-panel input:checked::before {
+        transition: --left var(--spring), --right 160ms ease-out;
+    }
+
+    .nav-line.placing {
+        transition: none;
+    }
+
+    /* A new digit pushes the old one out */
+    .rolling {
+        position: relative;
+        display: inline-block;
+        animation: roll-in 420ms var(--spring-ease);
+    }
+
+    .rolling::before {
+        content: attr(data-before);
+        position: absolute;
+        inset: 0;
+        translate: 0 calc(var(--step) * -100%);
+        opacity: 0;
+        animation: roll-out 420ms ease-out;
     }
 
     .gallery-item.later {
@@ -2311,6 +2411,12 @@ header {
     scale: .9;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+    .reading-panel:popover-open > * {
+        animation: surface 200ms 70ms ease-out backwards;
+    }
+}
+
 .viewer:not([open]) {
     opacity: 0;
 }
@@ -2318,7 +2424,7 @@ header {
 .reading-panel:popover-open,
 .applications-modal[open],
 .viewer[open] {
-    transition: opacity var(--out), scale var(--spring),
+    transition: opacity 90ms, scale var(--spring),
         display var(--spring) allow-discrete, overlay var(--spring) allow-discrete;
 }
 
@@ -2334,7 +2440,12 @@ header {
 }
 
 @starting-style {
-    .reading-panel:popover-open,
+    /* Narrow and flat at first, so it stretches out of the header */
+    .reading-panel:popover-open {
+        opacity: 0;
+        scale: .5 .25;
+    }
+
     .applications-modal[open] {
         opacity: 0;
         scale: .9;

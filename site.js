@@ -69,6 +69,10 @@ function translatePage() {
     const translation = dictionary[normalize(unit.innerHTML)];
     if (translation) unit.innerHTML = translation;
   });
+  const decimalMark = (1.5).toLocaleString(language)[1];
+  document.querySelectorAll(".measurements td").forEach((cell) => {
+    cell.textContent = cell.textContent.replace(/(\d)\.(\d)/, `$1${decimalMark}$2`);
+  });
   ["alt", "aria-label"].forEach((name) => {
     document.querySelectorAll(`[${name}]`).forEach((element) => {
       if (!element.closest("[translate=no]")) element.setAttribute(name, t(element.getAttribute(name)));
@@ -90,6 +94,84 @@ const dictionaryReady = language === "en" ? Promise.resolve() : fetch(`i18n/${la
 if (language !== "en") {
   root.style.visibility = "hidden";
   setTimeout(() => { root.style.visibility = ""; }, 1500); // never leave the page blank on a slow network
+}
+
+/* ---------------- Touch response ---------------- */
+
+const PRESSABLE = `.tool, .menu-button, .applications-button, .applications-modal a, .applications-modal-close,
+  .gallery-toggle, .github-btn, .project-text a, #portada a, .carousel-btn, .reading-panel button,
+  .viewer button, #learn-more a, .doc-card, .photo`;
+const PULSE = ".applications-button, .gallery-toggle, .github-btn, .project-text a, #portada a, .reading-panel button";
+
+/* The pressed control leans towards the finger; small ones lean more. style.css applies it while :active. */
+document.addEventListener("pointerdown", (event) => {
+  const control = event.target.closest(PRESSABLE);
+  if (!control) return;
+  const box = control.getBoundingClientRect();
+  const lean = Math.min(18, Math.max(4, 3000 / box.width));
+  control.style.setProperty("--lean-x", `${((box.top + box.height / 2 - event.clientY) / box.height) * 2 * lean}deg`);
+  control.style.setProperty("--lean-y", `${((event.clientX - box.left - box.width / 2) / box.width) * 2 * lean}deg`);
+});
+
+document.addEventListener("click", (event) => {
+  if (stillness.matches) return;
+  // The icon stretches like rubber
+  event.target.closest(".tool, .menu-button, .carousel-btn")?.querySelectorAll(":scope > *").forEach((icon) => {
+    icon.animate({ scale: ["1 1", "1.32 .7", ".84 1.2", "1.08 .94", "1 1"] }, { duration: 480, easing: "ease-out" });
+  });
+  // The action leaves a wave around the control
+  event.target.closest(PULSE)?.animate({
+    boxShadow: ["0 0 0 1px rgb(1 32 91 / .5)", "0 0 0 14px rgb(1 32 91 / 0)"]
+  }, { duration: 520, easing: "cubic-bezier(.2, .7, .3, 1)" });
+});
+
+/* Only the digits that change roll, up or down */
+function rollNumber(output, text, step) {
+  const before = Array.from(output.children, (digit) => digit.textContent).join("").padStart(text.length);
+  output.replaceChildren(...Array.from(text.padStart(before.length), (character, i) => {
+    const digit = document.createElement("span");
+    digit.textContent = character;
+    if (step && !stillness.matches && character !== before[i]) {
+      digit.dataset.before = before[i];
+      digit.style.setProperty("--step", step);
+      digit.className = "rolling";
+    }
+    return digit;
+  }));
+}
+
+/* One line under the menu travels between links; its front edge moves faster, so it stretches */
+function addNavLine(nav) {
+  const line = document.createElement("span");
+  line.className = "nav-line";
+  const current = nav.querySelector("[aria-current]");
+  let left = 0;
+
+  function moveTo(link) {
+    if (!link) return;
+    const forward = link.offsetLeft > left;
+    left = link.offsetLeft;
+    line.classList.toggle("forward", forward);
+    line.style.setProperty("--left", `${left}px`);
+    line.style.setProperty("--right", `${nav.offsetWidth - left - link.offsetWidth}px`);
+    line.style.top = `${link.offsetTop + link.offsetHeight - 3}px`;
+  }
+
+  const home = () => moveTo(nav.querySelector("a:focus-visible") ?? current);
+  nav.addEventListener("pointerover", (event) => moveTo(event.target.closest("a")));
+  nav.addEventListener("pointerleave", home);
+  nav.addEventListener("focusin", home);
+  nav.addEventListener("focusout", () => moveTo(current));
+  new ResizeObserver(() => {
+    line.classList.add("placing"); // new layout: jump there, do not travel
+    home();
+    line.offsetWidth;
+    line.classList.remove("placing");
+  }).observe(nav);
+  if (current) {
+    nav.classList.add("lined");
+    nav.append(line);
+  }
 }
 
 /* ---------------- Header controls ---------------- */
@@ -169,8 +251,8 @@ function addTools(header) {
 
   const steps = tools.querySelectorAll("[data-step]");
   const output = tools.querySelector("output");
-  function showTextSize() {
-    output.textContent = `${TEXT_SIZES[textSize]}%`;
+  function showTextSize(step = 0) {
+    rollNumber(output, `${TEXT_SIZES[textSize]}%`, step);
     steps[0].disabled = textSize === 0;
     steps[1].disabled = textSize === TEXT_SIZES.length - 1;
   }
@@ -178,10 +260,7 @@ function addTools(header) {
     textSize += Number(button.dataset.step);
     saved.set("textSize", TEXT_SIZES[textSize]);
     applyTextSize();
-    showTextSize();
-    if (!stillness.matches) {
-      output.animate({ translate: ["0 0", `0 ${-5 * button.dataset.step}px`, "0 0"] }, { duration: 180, easing: "ease-out" });
-    }
+    showTextSize(Number(button.dataset.step));
   }));
   showTextSize();
 
@@ -268,6 +347,7 @@ function addViewer() {
 document.addEventListener("DOMContentLoaded", () => {
   const header = document.querySelector("header");
   addMenuButton(header.querySelector("nav"));
+  addNavLine(header.querySelector("nav"));
   addTools(header);
   addViewer();
 
