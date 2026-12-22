@@ -1,13 +1,21 @@
-/* Shared by every page: menu, reading options and languages. Load it in <head> without defer. */
+/* Shared by every page: menu, reading options, languages and the photo viewer. Load it in <head> without defer. */
 
 /* To add a language: create i18n/<code>.json ({"English text": "Translation"}) and list it here. */
 const LANGUAGES = {
-  en: "English"
+  en: "English",
+  es: "Español",
+  "pt-BR": "Português",
+  de: "Deutsch",
+  "zh-Hans": "中文",
+  ja: "日本語",
+  ko: "한국어"
 };
 const TEXT_SIZES = [100, 115, 130, 150];
 
 const root = document.documentElement;
 root.classList.add("js");
+const stillness = matchMedia("(prefers-reduced-motion: reduce)");
+document.addEventListener("touchstart", () => {}, { passive: true }); // iOS shows :active only with a touch listener
 
 const store = (storage) => ({
   get(key) { try { return window[storage].getItem(key); } catch { return null; } },
@@ -86,6 +94,34 @@ if (language !== "en") {
 
 /* ---------------- Header controls ---------------- */
 
+function addLanguagePicker(tools) {
+  tools.insertAdjacentHTML("beforeend", `
+    <button type="button" class="tool language" popovertarget="language-panel" translate="no"><img src="images/globe.svg" alt="" width="22" height="22"><span></span></button>
+    <div id="language-panel" class="reading-panel language-panel" role="group" aria-label="Language" popover></div>`);
+  const picker = tools.querySelector(".language");
+  const panel = tools.querySelector(".language-panel");
+  picker.querySelector("span").textContent = LANGUAGES[language];
+  dictionaryReady.then(() => picker.setAttribute("aria-label", `${t("Language")}: ${LANGUAGES[language]}`));
+
+  Object.entries(LANGUAGES).forEach(([code, name]) => {
+    const choice = document.createElement("button");
+    choice.type = "button";
+    choice.lang = code;
+    choice.translate = false;
+    choice.textContent = name;
+    if (code === language) choice.setAttribute("aria-current", "true");
+    choice.addEventListener("click", () => {
+      if (code === language) return panel.hidePopover();
+      visit.set("language", code);
+      const url = new URL(location.href);
+      url.searchParams.delete("lang");
+      history.replaceState(null, "", url);
+      location.reload();
+    });
+    panel.append(choice);
+  });
+}
+
 function addMenuButton(nav) {
   const button = document.createElement("button");
   button.type = "button";
@@ -117,25 +153,7 @@ function addTools(header) {
   const tools = document.createElement("div");
   tools.className = "header-tools";
 
-  if (Object.keys(LANGUAGES).length > 1) {
-    const select = document.createElement("select");
-    select.className = "tool language";
-    select.setAttribute("aria-label", "Language");
-    select.translate = false;
-    Object.entries(LANGUAGES).forEach(([code, name]) => {
-      const option = new Option(name, code, false, code === language);
-      option.lang = code;
-      select.add(option);
-    });
-    select.addEventListener("change", () => {
-      visit.set("language", select.value);
-      const url = new URL(location.href);
-      url.searchParams.delete("lang");
-      history.replaceState(null, "", url);
-      location.reload();
-    });
-    tools.append(select);
-  }
+  if (Object.keys(LANGUAGES).length > 1) addLanguagePicker(tools);
 
   tools.insertAdjacentHTML("beforeend", `
     <button type="button" class="tool" popovertarget="reading-panel" aria-label="Reading options"><span translate="no" aria-hidden="true">Aa</span></button>
@@ -161,6 +179,9 @@ function addTools(header) {
     saved.set("textSize", TEXT_SIZES[textSize]);
     applyTextSize();
     showTextSize();
+    if (!stillness.matches) {
+      output.animate({ translate: ["0 0", `0 ${-5 * button.dataset.step}px`, "0 0"] }, { duration: 180, easing: "ease-out" });
+    }
   }));
   showTextSize();
 
@@ -174,10 +195,81 @@ function addTools(header) {
   header.append(tools);
 }
 
+/* ---------------- Photo viewer ---------------- */
+
+const largest = (image) => image.srcset.split(",").map((entry) => entry.trim().split(/\s+/))
+  .sort((a, b) => parseInt(b[1]) - parseInt(a[1]))[0][0] || image.src;
+
+function addViewer() {
+  const photos = document.querySelectorAll(".gallery-item img, .carousel img");
+  if (!photos.length) return;
+
+  const viewer = document.createElement("dialog");
+  viewer.className = "viewer";
+  viewer.classList.toggle("morph", "startViewTransition" in document);
+  viewer.innerHTML = '<button type="button"></button>';
+  const close = viewer.firstChild;
+  let thumbnail;
+  let large;
+
+  /* The photo travels from one place to the other; without view transitions the dialog only fades. */
+  function travel(from, to, change) {
+    if (!document.startViewTransition || stillness.matches) return change();
+    from.style.viewTransitionName = "photo";
+    const transition = document.startViewTransition(() => {
+      from.style.viewTransitionName = "";
+      to.style.viewTransitionName = "photo";
+      change();
+    });
+    transition.ready.catch(() => {}); // skipped when another one starts
+    transition.finished.finally(() => { to.style.viewTransitionName = ""; });
+  }
+
+  function open(image) {
+    if (viewer.open) return;
+    thumbnail = image;
+    large?.remove();
+    large = new Image();
+    large.alt = image.alt;
+    large.src = image.currentSrc || image.src; // already loaded, so there is no wait
+    large.style.setProperty("--ratio", image.naturalWidth / image.naturalHeight || 4 / 3);
+    const full = new Image();
+    full.src = largest(image);
+    const shown = large;
+    full.decode().then(() => { shown.src = full.src; }, () => {});
+    viewer.prepend(large);
+    viewer.setAttribute("aria-label", image.alt);
+    close.textContent = t("Close");
+    travel(image, large, () => viewer.showModal());
+  }
+
+  function dismiss() {
+    if (viewer.open) travel(large, thumbnail, () => viewer.close());
+  }
+
+  viewer.addEventListener("click", (event) => { if (event.target !== large) dismiss(); });
+  viewer.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    dismiss();
+  });
+  viewer.addEventListener("close", () => thumbnail.parentElement.focus({ preventScroll: true }));
+
+  photos.forEach((image) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "photo";
+    image.replaceWith(button);
+    button.append(image);
+    button.addEventListener("click", () => open(image));
+  });
+  document.body.append(viewer);
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   const header = document.querySelector("header");
   addMenuButton(header.querySelector("nav"));
   addTools(header);
+  addViewer();
 
   // Runs after the page's own scripts have built their controls, so those get translated too
   setTimeout(async () => {

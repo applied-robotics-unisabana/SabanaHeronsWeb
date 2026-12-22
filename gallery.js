@@ -10,6 +10,12 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
+    // Photos that appear on demand arrive one after another
+    items.slice(visibleItems).forEach((item, index) => {
+      item.classList.add("later");
+      item.style.animationDelay = `${index * 60}ms`;
+    });
+
     function show(expanded) {
       items.forEach((item, index) => { item.hidden = !expanded && index >= visibleItems; });
       toggle.setAttribute("aria-expanded", String(expanded));

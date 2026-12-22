@@ -2,6 +2,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(".project-carousel").forEach((block) => {
     const carousel = block.querySelector(".carousel");
     const images = Array.from(carousel.querySelectorAll("img"));
+    const slides = Array.from(carousel.children);
     const dotsContainer = block.querySelector(".carousel-dots");
     let index = 0;
 
@@ -25,14 +26,14 @@ document.addEventListener("DOMContentLoaded", () => {
       const next = (i + images.length) % images.length;
       const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
       carousel.scrollTo({
-        left: images[next].offsetLeft - images[0].offsetLeft,
+        left: slides[next].offsetLeft - slides[0].offsetLeft,
         behavior: reduceMotion ? "auto" : "smooth"
       });
     }
 
     // Swiping, the arrows and the dots all move the same scroll position
     carousel.addEventListener("scroll", () => {
-      index = Math.round(carousel.scrollLeft / (images[0].offsetWidth + 20));
+      index = Math.round(carousel.scrollLeft / (slides[0].offsetWidth + 20));
       markCurrent();
     }, { passive: true });
 
