@@ -2001,26 +2001,16 @@ header {
   font-size: 1.25rem;
 }
 
-.hsl-section .contributions p,
-.project .contributions p {
+.hsl-section .contributions p {
   margin: 0;
   color: var(--light-gray);
   font-size: 1.063rem;
   line-height: 1.65;
 }
 
-.project-text,
-.project-facts {
+.project-text {
   min-width: 0;
   overflow-wrap: anywhere;
-}
-
-.project-facts {
-  flex: 1;
-}
-
-.project-facts .contributions {
-  margin-top: 0;
 }
 
 .measurements {
@@ -2043,10 +2033,23 @@ header {
 
 .measurements td {
   padding-left: 24px;
+  white-space: nowrap;
   color: var(--dark-blue);
   font-size: 1.625rem;
   font-weight: 700;
   text-align: right;
+}
+
+.wide-photo {
+  display: block;
+  width: 100%;
+  max-width: 1120px;
+  height: auto;
+  margin: 0 auto 80px;
+}
+
+.papers + .wide-photo {
+  margin-block: 16px 0;
 }
 
 .photo-pair {
@@ -2136,6 +2139,7 @@ header {
 
 .carousel-wrapper {
   position: relative;
+  isolation: isolate;
 }
 
 .carousel {
@@ -2158,8 +2162,13 @@ header {
   object-fit: cover;
 }
 
+/* What matters is not in the middle of these photos */
+.carousel .show-top { object-position: top; }
+.carousel .show-low { object-position: 50% 78%; }
+
 .carousel-btn {
   position: absolute;
+  z-index: 1; /* the photos have their own layer */
   top: calc(50% - 22px);
   width: 44px;
   height: 44px;
@@ -2221,8 +2230,7 @@ header {
     font-size: 2.125rem;
   }
 
-  .project-carousel,
-  .project-facts {
+  .project-carousel {
     flex: none;
     width: 100%;
   }
