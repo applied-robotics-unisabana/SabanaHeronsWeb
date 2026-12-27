@@ -1,35 +1,40 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
     <head>
-        <meta charset="UTF-8" name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Projects | Sabana Herons</title>
+        <meta name="description" content="Humanoid soccer, rescue robotics, a chess-playing UR5 arm and aerial monitoring of Colombian páramos.">
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="Sabana Herons">
+        <meta property="og:title" content="Projects | Sabana Herons">
+        <meta property="og:description" content="Humanoid soccer, rescue robotics, a chess-playing UR5 arm and aerial monitoring of Colombian páramos.">
+        <meta property="og:url" content="https://applied-robotics-unisabana.github.io/SabanaHeronsWeb/projects.html">
+        <meta property="og:image" content="https://applied-robotics-unisabana.github.io/SabanaHeronsWeb/images/web/share.jpg">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta name="twitter:card" content="summary_large_image">
         <link rel="icon" href="images/Garza.png" type="image/png">
+        <link rel="preload" href="fonts/libre-franklin-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
         <link rel="stylesheet" type="text/css" href="style.css">
+        <script src="site.js"></script>
         <script src="carousel.js" defer></script>
     </head>
     <body>
+        <a class="skip-link visually-hidden" href="#content">Skip to content</a>
         <header>
-            <a href="index.html">
-                <h2>
-                    <img src="images/Garza.png" alt="Logo" id="logo"> 
-                    Sabana Herons
-                </h2>
-            </a>
-            <input type="checkbox" id="menu-toggle">
-            <label for="menu-toggle" class="menu-icon">
-                <span></span>
-                <span></span>
-                <span></span>
-            </label>
-            <nav class="nav-links">
+            <a class="brand" href="index.html" translate="no"><img src="images/web/heron-160.webp" alt="" id="logo" width="53" height="53">Sabana Herons</a>
+            <nav class="nav-links" id="site-nav" aria-label="Main">
                 <a href="index.html">Home</a>
                 <a href="about.html">About</a>
                 <a href="team.html">Team</a>
                 <a href="experiences.html">Experiences</a>
-                <a href="projects.html">Projects</a>
+                <a href="projects.html" aria-current="page">Projects</a>
+                <a href="members.html">For members</a>
             </nav>
         </header>
         <main id="mainProjects">
+            <a id="content" tabindex="-1"></a>
             <h1>Our Projects</h1>
 
             <!-- Proyecto 1 -->
@@ -45,19 +50,15 @@
 
                 <div class="project-carousel">
                     <div class="carousel-wrapper">
-
-                        <button class="carousel-btn prev">&#10094;</button>
-
-                        <div class="carousel">
-                            <img src="images/HSL3.png" alt="P1.1">
-                            <img src="images/HSL1.jpeg" alt="P1.2">
-                            <img src="images/HSL2.jpeg" alt="P1.3">
+                        <button type="button" class="carousel-btn prev" aria-label="Previous photo"><span translate="no" aria-hidden="true">&#10094;</span></button>
+                        <div class="carousel" role="group" aria-label="Humanoid Soccer League" tabindex="0">
+                            <img src="images/web/banner-hsl-booster-1080.webp" srcset="images/web/banner-hsl-booster-640.webp 640w, images/web/banner-hsl-booster-1080.webp 1080w" sizes="(max-width: 900px) 84vw, 40vw" width="1080" height="760" alt="Two NAO robots in Sabana Herons jerseys next to a Booster humanoid robot" loading="lazy">
+                            <img src="images/web/banner-hsl-lineup-1280.webp" srcset="images/web/banner-hsl-lineup-640.webp 640w, images/web/banner-hsl-lineup-1280.webp 1280w" sizes="(max-width: 900px) 84vw, 40vw" width="1280" height="901" alt="NAO robots lined up on the soccer field" loading="lazy">
+                            <img src="images/web/banner-hsl-team-1280.webp" srcset="images/web/banner-hsl-team-640.webp 640w, images/web/banner-hsl-team-1280.webp 1280w" sizes="(max-width: 900px) 84vw, 40vw" width="1280" height="901" alt="Sabana Herons members with the university and research group flags and their NAO robots at RoboCup" loading="lazy">
+                            <img src="images/web/banner-hsl-match-1280.webp" srcset="images/web/banner-hsl-match-640.webp 640w, images/web/banner-hsl-match-1280.webp 1280w" sizes="(max-width: 900px) 84vw, 40vw" width="1280" height="901" alt="NAO robots playing a RoboCup soccer match in front of the goal" loading="lazy">
                         </div>
-
-                        <button class="carousel-btn next">&#10095;</button>
-
+                        <button type="button" class="carousel-btn next" aria-label="Next photo"><span translate="no" aria-hidden="true">&#10095;</span></button>
                     </div>
-
                     <div class="carousel-dots"></div>
                 </div>
             </section>
@@ -75,20 +76,16 @@
 
                 <div class="project-carousel">
                     <div class="carousel-wrapper">
-
-                        <button class="carousel-btn prev">&#10094;</button>
-
-                        <div class="carousel">
-                            <img src="images/rescue4.jpeg" alt="P2.1">
-                            <img src="images/rescue5.jpeg" alt="P2.2">
-                            <img src="images/rescue6.png" alt="P2.3">
-                            <img src="images/rescue7.png" alt="P2.4">
+                        <button type="button" class="carousel-btn prev" aria-label="Previous photo"><span translate="no" aria-hidden="true">&#10094;</span></button>
+                        <div class="carousel" role="group" aria-label="Rescue Robot League" tabindex="0">
+                            <img src="images/web/banner-rescue-ramp-960.webp" srcset="images/web/banner-rescue-ramp-640.webp 640w, images/web/banner-rescue-ramp-960.webp 960w" sizes="(max-width: 900px) 84vw, 40vw" width="960" height="676" alt="The rescue robot climbing a wooden ramp in the test arena" loading="lazy">
+                            <img src="images/web/banner-rescue-render-1280.webp" srcset="images/web/banner-rescue-render-640.webp 640w, images/web/banner-rescue-render-1280.webp 1280w" sizes="(max-width: 900px) 84vw, 40vw" width="1280" height="901" alt="Render of the tracked rescue robot with its arm and four flippers" loading="lazy">
+                            <img src="images/web/banner-rescue-top-883.webp" srcset="images/web/banner-rescue-top-640.webp 640w, images/web/banner-rescue-top-883.webp 883w" sizes="(max-width: 900px) 84vw, 40vw" width="883" height="621" alt="The rescue robot seen from above, with its tracks and flippers" loading="lazy">
+                            <img src="images/web/banner-rescue-team-1280.webp" srcset="images/web/banner-rescue-team-640.webp 640w, images/web/banner-rescue-team-1280.webp 1280w" sizes="(max-width: 900px) 84vw, 40vw" width="1280" height="901" alt="Rescue team members at the RoboCup Rescue arena" loading="lazy">
+                            <img src="images/web/banner-rescue-teams-1280.webp" srcset="images/web/banner-rescue-teams-640.webp 640w, images/web/banner-rescue-teams-1280.webp 1280w" sizes="(max-width: 900px) 84vw, 40vw" width="1280" height="901" alt="Members of several rescue teams with their robots at the arena" loading="lazy">
                         </div>
-
-                        <button class="carousel-btn next">&#10095;</button>
-
+                        <button type="button" class="carousel-btn next" aria-label="Next photo"><span translate="no" aria-hidden="true">&#10095;</span></button>
                     </div>
-
                     <div class="carousel-dots"></div>
                 </div>
             </section>
@@ -106,38 +103,135 @@
 
                 <div class="project-carousel">
                     <div class="carousel-wrapper">
-
-                        <button class="carousel-btn prev">&#10094;</button>
-
-                        <div class="carousel">
-                            <img src="images/Chess1.png" alt="P3.1">
-                            <img src="images/Chess2.jpeg" alt="P3.2">
+                        <button type="button" class="carousel-btn prev" aria-label="Previous photo"><span translate="no" aria-hidden="true">&#10094;</span></button>
+                        <div class="carousel" role="group" aria-label="UR5 ChessBot" tabindex="0">
+                            <img src="images/web/chess-twin-1400.webp" srcset="images/web/chess-twin-640.webp 640w, images/web/chess-twin-1400.webp 1400w" sizes="(max-width: 900px) 84vw, 40vw" width="1400" height="980" alt="3D digital twin of the UR5 robot arm moving a chess piece over the board" loading="lazy">
+                            <img src="images/web/chess-gui-1600.webp" srcset="images/web/chess-gui-640.webp 640w, images/web/chess-gui-1600.webp 1600w" sizes="(max-width: 900px) 84vw, 40vw" width="1600" height="1119" alt="UR5 Chess interface with the live game, the clocks and the 3D twin of the robot" loading="lazy">
+                            <img src="images/web/chess-table-1226.webp" srcset="images/web/chess-table-640.webp 640w, images/web/chess-table-1226.webp 1226w" sizes="(max-width: 900px) 84vw, 40vw" width="1226" height="697" alt="UR5 robot arm over a chessboard, next to the turn button and a laptop" loading="lazy">
+                            <img class="show-low" src="images/web/chess-outdoor-900.webp" srcset="images/web/chess-outdoor-640.webp 640w, images/web/chess-outdoor-900.webp 900w" sizes="(max-width: 900px) 84vw, 40vw" width="900" height="1600" alt="UR5 robot arm playing chess on a wooden table" loading="lazy">
+                            <img src="images/web/lars-chess-talk-1280.webp" srcset="images/web/lars-chess-talk-640.webp 640w, images/web/lars-chess-talk-1280.webp 1280w" sizes="(max-width: 900px) 84vw, 40vw" width="1280" height="960" alt="Presentation of the UR5 ChessBot paper at LARS 2026" loading="lazy">
                         </div>
-
-                        <button class="carousel-btn next">&#10095;</button>
-
+                        <button type="button" class="carousel-btn next" aria-label="Next photo"><span translate="no" aria-hidden="true">&#10095;</span></button>
                     </div>
-
                     <div class="carousel-dots"></div>
                 </div>
+            </section>
+
+            <!-- Proyecto 4 -->
+            <section class="project reverse">
+                <div class="project-text">
+                    <h2>Ecosystem Safeguard</h2>
+                    <p>Ecosystem Safeguard supports the protection of Colombian páramos and water resources through aerial monitoring and computer vision, with EPICS in IEEE support and collaboration from the municipality of Sopó.</p>
+                    <a href="ecosystem.html">View Project</a>
+                </div>
+
+                <div class="project-carousel">
+                    <div class="carousel-wrapper">
+                        <button type="button" class="carousel-btn prev" aria-label="Previous photo"><span translate="no" aria-hidden="true">&#10094;</span></button>
+                        <div class="carousel" role="group" aria-label="Ecosystem Safeguard" tabindex="0">
+                            <img src="images/web/ecosystem-team-1280.webp" srcset="images/web/ecosystem-team-640.webp 640w, images/web/ecosystem-team-1280.webp 1280w" sizes="(max-width: 900px) 84vw, 40vw" width="1280" height="766" alt="The Ecosystem Safeguard team and its partners with the drone, under the EPICS in IEEE and Sopó logos" loading="lazy">
+                            <img src="images/web/ecosystem-talk-1280.webp" srcset="images/web/ecosystem-talk-640.webp 640w, images/web/ecosystem-talk-1280.webp 1280w" sizes="(max-width: 900px) 84vw, 40vw" width="1280" height="764" alt="Students presenting the goal of the project on a screen" loading="lazy">
+                            <img src="images/web/ecosystem-laptops-1280.webp" srcset="images/web/ecosystem-laptops-640.webp 640w, images/web/ecosystem-laptops-1280.webp 1280w" sizes="(max-width: 900px) 84vw, 40vw" width="1280" height="775" alt="Two students in Sopó caps working on their laptops" loading="lazy">
+                            <img src="images/web/ecosystem-drone-1280.webp" srcset="images/web/ecosystem-drone-640.webp 640w, images/web/ecosystem-drone-1280.webp 1280w" sizes="(max-width: 900px) 84vw, 40vw" width="1280" height="823" alt="The project's drone in its box, next to an open carrying case" loading="lazy">
+                        </div>
+                        <button type="button" class="carousel-btn next" aria-label="Next photo"><span translate="no" aria-hidden="true">&#10095;</span></button>
+                    </div>
+                    <div class="carousel-dots"></div>
+                </div>
+            </section>
+
+            <!-- Proyecto 5 -->
+            <section class="project">
+                <div class="project-text">
+                    <h2>Colombian Sign Language with NAO</h2>
+                    <p>A NAO robot that recognizes the 11 color signs of Colombian Sign Language and helps people practice them, with an F1 score of 93.8% using its own camera. The project was the master's research of Juan Esteban Mora Zárate with professors Claudia Garzón and Jorge Castellanos.</p>
+                    <a href="#publications">See the papers</a>
+                </div>
+
+                <div class="project-carousel">
+                    <div class="carousel-wrapper">
+                        <div class="carousel" role="group" aria-label="Colombian Sign Language with NAO" tabindex="0">
+                            <img src="images/web/nao-lab-800.webp" srcset="images/web/nao-lab-640.webp 640w, images/web/nao-lab-800.webp 800w" sizes="(max-width: 900px) 84vw, 40vw" width="800" height="533" alt="NAO robot sitting in the laboratory of Universidad de La Sabana" loading="lazy">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="publications" aria-labelledby="publications-title">
+                <h2 id="publications-title">Publications</h2>
+                <h3>Published</h3>
+                <ul class="paper-grid">
+                    <li class="paper-card" style="--place: #2f7f86">
+                        <p class="venue" translate="no"><strong>Journal of Imaging</strong><span>2026</span></p>
+                        <h4 lang="en" translate="no">Machine Learning as a Tool for the Development of Sign Recognition Systems: A Review</h4>
+                        <p class="authors" translate="no">Juan E. Mora-Zarate, Claudia L. Garzón-Castro</p>
+                        <ul class="topics" aria-label="Topics"><li>Computer Vision</li><li>Human–Robot Interaction</li></ul>
+                        <p class="card-links"><a href="https://doi.org/10.3390/jimaging12090445" target="_blank" rel="noopener">Read the article</a></p>
+                    </li>
+                    <li class="paper-card" style="--place: #7f8a56">
+                        <p class="venue" translate="no"><strong>IEEE Access</strong><span>2026</span></p>
+                        <h4 lang="en" translate="no">Platform Selection, Sensor Trade-Offs, and Architecture Performance: A Decision Framework for Operational Wildlife Monitoring</h4>
+                        <p class="authors" translate="no">Luis A. Gonzalez-Guevara, David Celeita, Alben Cardenas, Jairo R. Montoya-Torres</p>
+                        <ul class="topics" aria-label="Topics"><li>Environmental Monitoring</li></ul>
+                        <p class="card-links"><a href="https://doi.org/10.1109/access.2026.3674725" target="_blank" rel="noopener">Read the article</a></p>
+                    </li>
+                    <li class="paper-card" style="--place: #2f7f86">
+                        <p class="venue" translate="no"><strong>Data in Brief</strong><span>2025</span></p>
+                        <h4 lang="en" translate="no">LSC-54: A Landmark-Based Dataset for Colombian Sign Language</h4>
+                        <p class="authors" translate="no">Juan E. Mora-Zarate, Claudia L. Garzón-Castro, Jorge A. Castellanos-Rivillas</p>
+                        <ul class="topics" aria-label="Topics"><li>Computer Vision</li></ul>
+                        <p class="card-links"><a href="https://doi.org/10.1016/j.dib.2025.112145" target="_blank" rel="noopener">Read the article</a></p>
+                    </li>
+                    <li class="paper-card" style="--place: #2f7f86">
+                        <p class="venue" translate="no"><strong>Frontiers in Robotics and AI</strong><span>2024</span></p>
+                        <h4 lang="en" translate="no">Learning Signs with NAO: Humanoid Robot as a Tool for Helping to Learn Colombian Sign Language</h4>
+                        <p class="authors" translate="no">Juan E. Mora-Zarate, Claudia L. Garzón-Castro, Jorge A. Castellanos-Rivillas</p>
+                        <ul class="topics" aria-label="Topics"><li>Human–Robot Interaction</li><li>Computer Vision</li></ul>
+                        <p class="card-links"><a href="https://doi.org/10.3389/frobt.2024.1475069" target="_blank" rel="noopener">Read the article</a></p>
+                    </li>
+                </ul>
+                <h3>Accepted, in press</h3>
+                <ul class="paper-grid paper-grid--three">
+                    <li class="paper-card" style="--place: #8a4f6d">
+                        <p class="venue" translate="no"><strong>LARS</strong><span>2026</span></p>
+                        <h4 lang="en" translate="no">Design and Experimental Evaluation of a Hybrid Tracked Rescue Robot Prototype with Modular Additively Manufactured Mobility Components</h4>
+                        <p class="authors" translate="no">Juan Ulloa, Josaed Anaya, Juan Villalobos, Luis Gonzalez, Jorge Castellanos, David Celeita</p>
+                        <ul class="topics" aria-label="Topics"><li>Rescue Robotics</li></ul>
+                        <p class="card-links"><a href="rescue.html">View project</a></p>
+                    </li>
+                    <li class="paper-card" style="--place: #4f56a5">
+                        <p class="venue" translate="no"><strong>LARS</strong><span>2026</span></p>
+                        <h4 lang="en" translate="no">Vision-Guided Autonomous Chess with State Validation and Recovery on a UR5 Collaborative Robot</h4>
+                        <p class="authors" translate="no">Luis Gonzalez, Juan Ulloa, Jorge Castellanos, David Celeita</p>
+                        <ul class="topics" aria-label="Topics"><li>Autonomous Robot Manipulation</li></ul>
+                        <p class="card-links"><a href="chess.html">View project</a></p>
+                    </li>
+                    <li class="paper-card" style="--place: #2c7a78">
+                        <p class="venue" translate="no"><strong>LARS</strong><span>2026</span></p>
+                        <h4 lang="en" translate="no">A Teacher-Guided Reinforcement Learning Pipeline for Role-Conditioned Football Cognition in Humanoid Robots</h4>
+                        <p class="authors" translate="no">Luis Gonzalez, Juan Ulloa, Rafael Salcedo, Laura Franco, Bryam Diaz, Gabriel Torres, Luis Ramirez, Jorge Castellanos, David Celeita</p>
+                        <ul class="topics" aria-label="Topics"><li>Multi-Agent Reinforcement Learning</li></ul>
+                        <p class="card-links"><a href="hsl-history.html">View project</a></p>
+                    </li>
+                </ul>
             </section>
         </main>
         <footer class="footer">
             <div class="footer-top" id="col1-footer">
                 <div class="footer-col" id="col12-footer">
-                    <img src="images/LogoCompleto.png" alt="Full Logo" class="footer-logo">
-                    <img src="images/logoUnisabana.png" alt="Logo Unisabana" id="logoUnisabana">
+                    <img src="images/web/logo-full-320.webp" alt="Applied Robotics Research Group, Universidad de La Sabana" class="footer-logo" width="160" height="160" loading="lazy">
+                    <img src="images/logoUnisabana.png" alt="Universidad de La Sabana, Faculty of Engineering" id="logoUnisabana" width="200" height="82" loading="lazy">
                 </div>
                 <div id="footer-contactLocation">
-                    <div class="footer-col" id="col23-footer">
+                    <div class="footer-col footer-info">
                         <h3>Contact Details</h3>
-                        <p>Email: <a href="mailto:jorge.castellanos@unisabana.edu.co">jorge.castellanos@unisabana.edu.co</a></p>
-                        <a href="https://www.instagram.com/applied_robotics_unisabana?igsh=b2ZmeTJqb3Zyenk="><span class="icon"><img src="images/instagram.png" alt="IG" id="instagram"></span></a>
+                        <p><span>Email:</span> <a href="mailto:jorge.castellanos@unisabana.edu.co" translate="no">jorge.castellanos@unisabana.edu.co</a></p>
+                        <a href="https://www.instagram.com/applied_robotics_unisabana?igsh=b2ZmeTJqb3Zyenk=" target="_blank" rel="noopener" class="icon"><img src="images/instagram.png" alt="Instagram" id="instagram" width="17" height="17"></a>
                     </div>
 
-                    <div class="footer-col" id="col23-footer">
+                    <div class="footer-col footer-info">
                         <h3>Location</h3>
-                        <p>Campus del Puente del Común,<br>
+                        <p translate="no">Campus del Puente del Común,<br>
                         Km. 7, Autopista Norte de Bogotá.<br>
                         Chía, Cundinamarca, Colombia.
                         </p>
@@ -147,7 +241,7 @@
             <hr class="footer-divider">
             <div class="footer-bottom">
                 <span class="copyright">
-                    This website does not represent Universidad de la sabana and reflects only the views and work of the Applied Robotics Research Seedbed.
+                    This website does not represent Universidad de La Sabana and reflects only the views and work of the Applied Robotics Research Group.
                 </span>
             </div>
         </footer>

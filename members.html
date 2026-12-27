@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>For members | Sabana Herons</title>
+        <meta name="description" content="Guides, code, rulebooks and templates for members of the Applied Robotics Research Group.">
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="Sabana Herons">
+        <meta property="og:title" content="For members | Sabana Herons">
+        <meta property="og:description" content="Guides, code, rulebooks and templates for members of the Applied Robotics Research Group.">
+        <meta property="og:url" content="https://applied-robotics-unisabana.github.io/SabanaHeronsWeb/members.html">
+        <meta property="og:image" content="https://applied-robotics-unisabana.github.io/SabanaHeronsWeb/images/web/share.jpg">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta name="twitter:card" content="summary_large_image">
+        <link rel="icon" href="images/Garza.png" type="image/png">
+        <link rel="preload" href="fonts/libre-franklin-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+        <link rel="stylesheet" type="text/css" href="style.css">
+        <meta name="robots" content="noindex">
+        <script src="site.js"></script>
+        <script src="members.js" defer></script>
+    </head>
+    <body>
+        <a class="skip-link visually-hidden" href="#content">Skip to content</a>
+        <header>
+            <a class="brand" href="index.html" translate="no"><img src="images/web/heron-160.webp" alt="" id="logo" width="53" height="53">Sabana Herons</a>
+            <nav class="nav-links" id="site-nav" aria-label="Main">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="team.html">Team</a>
+                <a href="experiences.html">Experiences</a>
+                <a href="projects.html">Projects</a>
+                <a href="members.html" aria-current="page">For members</a>
+            </nav>
+        </header>
+        <main id="hsl">
+            <a id="content" tabindex="-1"></a>
+            <section class="hsl-hero">
+                <h1>For members</h1>
+                <p>Guides, code, rulebooks and templates in one place.</p>
+            </section>
+
+            <form class="members-lock" id="members-lock">
+                <h2>Members only</h2>
+                <p>Write the team password to see this page.</p>
+                <label for="members-password">Password</label>
+                <input id="members-password" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required>
+                <button type="submit" class="github-btn">Enter</button>
+                <p class="members-message" id="members-message" role="alert"></p>
+            </form>
+            <div id="members-content" tabindex="-1" hidden></div>
+        </main>
+        <footer class="footer">
+            <div class="footer-top" id="col1-footer">
+                <div class="footer-col" id="col12-footer">
+                    <img src="images/web/logo-full-320.webp" alt="Applied Robotics Research Group, Universidad de La Sabana" class="footer-logo" width="160" height="160" loading="lazy">
+                    <img src="images/logoUnisabana.png" alt="Universidad de La Sabana, Faculty of Engineering" id="logoUnisabana" width="200" height="82" loading="lazy">
+                </div>
+                <div id="footer-contactLocation">
+                    <div class="footer-col footer-info">
+                        <h3>Contact Details</h3>
+                        <p><span>Email:</span> <a href="mailto:jorge.castellanos@unisabana.edu.co" translate="no">jorge.castellanos@unisabana.edu.co</a></p>
+                        <a href="https://www.instagram.com/applied_robotics_unisabana?igsh=b2ZmeTJqb3Zyenk=" target="_blank" rel="noopener" class="icon"><img src="images/instagram.png" alt="Instagram" id="instagram" width="17" height="17"></a>
+                    </div>
+
+                    <div class="footer-col footer-info">
+                        <h3>Location</h3>
+                        <p translate="no">Campus del Puente del Común,<br>
+                        Km. 7, Autopista Norte de Bogotá.<br>
+                        Chía, Cundinamarca, Colombia.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <hr class="footer-divider">
+            <div class="footer-bottom">
+                <span class="copyright">
+                    This website does not represent Universidad de La Sabana and reflects only the views and work of the Applied Robotics Research Group.
+                </span>
+            </div>
+        </footer>
+    </body>
+</html>

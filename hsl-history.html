@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Our Years with NAO | Sabana Herons</title>
+        <meta name="description" content="Fully autonomous NAO robots competing in RoboCup: history, 2026 results, technical contributions and open-source code.">
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="Sabana Herons">
+        <meta property="og:title" content="Our Years with NAO | Sabana Herons">
+        <meta property="og:description" content="Fully autonomous NAO robots competing in RoboCup: history, 2026 results, technical contributions and open-source code.">
+        <meta property="og:url" content="https://applied-robotics-unisabana.github.io/SabanaHeronsWeb/hsl-history.html">
+        <meta property="og:image" content="https://applied-robotics-unisabana.github.io/SabanaHeronsWeb/images/web/share.jpg">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta name="twitter:card" content="summary_large_image">
+        <link rel="icon" href="images/Garza.png" type="image/png">
+        <link rel="preload" href="fonts/libre-franklin-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+        <link rel="stylesheet" type="text/css" href="style.css">
+        <script src="site.js"></script>
+        <script src="gallery.js" defer></script>
+    </head>
+    <body>
+        <a class="skip-link visually-hidden" href="#content">Skip to content</a>
+        <header>
+            <a class="brand" href="index.html" translate="no"><img src="images/web/heron-160.webp" alt="" id="logo" width="53" height="53">Sabana Herons</a>
+            <nav class="nav-links" id="site-nav" aria-label="Main">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="team.html">Team</a>
+                <a href="experiences.html">Experiences</a>
+                <a href="projects.html" aria-current="true">Projects</a>
+                <a href="members.html">For members</a>
+            </nav>
+        </header>
+        <main id="hsl">
+            <a id="content" tabindex="-1"></a>
+            <!-- HERO -->
+            <section class="hsl-hero">
+                <h1>Our Years with NAO</h1>
+                <p>From 2019 to 2026 Sabana Herons played RoboCup soccer with NAO robots, fully autonomous and with no human control during the match.</p>
+                <a href="hsl.html" class="github-btn">See what we are building for 2027</a>
+            </section>
+
+            <section class="hsl-section">
+                <h2>RoboCup 2026</h2>
+                <p>We played in the Small Division with NAO V6 robots and B-Human 2023, adapted to the HSL rules. We beat ITAndroids 2–0 and NUbots 1–0, drew 1–1 with Barelang FC, reached the play-in stage and finished in the 9th–12th place group of 18 teams.</p>
+                <div class="contributions">
+                    <div>
+                        <h3>Rules and Tactics</h3>
+                        <p>HSL GameController integration, team strategies, restart handling and set plays.</p>
+                    </div>
+                    <div>
+                        <h3>Perception</h3>
+                        <p>Onboard YOLOv8n ball detection with ONNX, asynchronous inference, lightweight tracking and custom whistle recognition.</p>
+                    </div>
+                    <div>
+                        <h3>Reinforcement Learning</h3>
+                        <p>Teacher-guided behavioral cloning followed by PPO/MAPPO in SimRobot, enabling role-conditioned skill selection on NAO.</p>
+                    </div>
+                    <div>
+                        <h3>Robot Control</h3>
+                        <p>Integration with B-Human motion and skill execution, legal-action gates and classical fallback.</p>
+                    </div>
+                </div>
+                <p class="card-links"><a href="https://hsl.robocup.org/wp-content/uploads/2026/03/SABANA_HERONS-tdp-697d6f1796c0d.pdf" target="_blank" rel="noopener">Team paper 2026</a></p>
+            </section>
+
+            <section class="hsl-section light-bg">
+                <h2>Built on B-Human 2023</h2>
+                <p>
+                    Our software architecture is built upon the robust
+                    <a href="https://docs.b-human.de/coderelease2023/" target="_blank" rel="noopener">B-Human 2023 Code Release</a>.
+                    Leveraging this state-of-the-art framework, we have gone beyond standard integration, <strong>implementing major modifications that range from advanced environmental perception to complex autonomous behaviors,</strong>
+                    ensuring our robots adapt intelligently to every game situation.
+                </p>
+
+                <p>Our 2024 and 2022 teams also built on the B-Human code releases.</p>
+
+                <div class="reference">
+                    <strong>Reference</strong>
+                    <p lang="en" translate="no">Röfer, T., Laue, T., Böse, F., Hasselbring, A., Lienhoop, J., Monnerjahn, L. M., Reichenberg, P., &amp; Schreiber, S. (2023). <em>B-Human Code Release Documentation 2023</em>. <a href="https://docs.b-human.de/coderelease2023/" target="_blank" rel="noopener">docs.b-human.de/coderelease2023</a></p>
+                </div>
+            </section>
+
+            <!-- CONTRIBUCIÓN -->
+            <section class="hsl-section">
+                <h2>Our Contributions</h2>
+                <p>
+                    Our own work focuses on two areas:
+                </p>
+
+                <div class="contributions">
+
+                    <div>
+                        <h3>Dynamic Tactical Intelligence</h3>
+                        <p>
+                            A policy trained with <strong>Reinforcement Learning</strong> lets each robot adapt its position to the opponents and the open space, instead of following fixed coordinates.
+                        </p>
+                    </div>
+
+                    <div>
+                        <h3>Ultra-Efficient Perception</h3>
+                        <p>
+                            Our own <strong>whistle detection algorithm</strong> works without FFT or neural networks, so it uses very little of the robot's CPU.
+                        </p>
+                    </div>
+
+                </div>
+            </section>
+
+            <section class="hsl-section">
+                <h2>Learning in Simulation</h2>
+                <p>Before reaching the NAO, the policy trains in SimRobot. It first imitates an expert and then improves with reinforcement learning, choosing among eight skills such as walking, passing or shooting.</p>
+            </section>
+
+            <div class="photo-pair">
+                <figure>
+                    <img src="images/web/hsl-simrobot-1280.webp" srcset="images/web/hsl-simrobot-640.webp 640w, images/web/hsl-simrobot-1280.webp 1280w" sizes="(max-width: 900px) 84vw, 42vw" width="1280" height="700" alt="A simulated match in SimRobot" loading="lazy">
+                    <figcaption>A simulated match in SimRobot</figcaption>
+                </figure>
+                <figure>
+                    <img class="whole" src="images/web/hsl-network-1280.webp" srcset="images/web/hsl-network-640.webp 640w, images/web/hsl-network-1280.webp 1280w" sizes="(max-width: 900px) 84vw, 42vw" width="1280" height="557" alt="The neural network that chooses each skill" loading="lazy">
+                    <figcaption>The neural network that chooses each skill</figcaption>
+                </figure>
+            </div>
+
+            <section class="hsl-section">
+                <h2>RoboCup 2024</h2>
+                <p>We played with five robots in the Challenge Shield of the Standard Platform League in Eindhoven. We beat RedBackBots 5–0 and lost 2–1 to WisTex United, the eventual champion.</p>
+                <div class="photo-pair">
+                    <figure>
+                        <img src="images/web/hsl-match-1280.webp" srcset="images/web/hsl-match-640.webp 640w, images/web/hsl-match-1280.webp 1280w" sizes="(max-width: 900px) 84vw, 42vw" width="1280" height="960" alt="NAO robots playing a RoboCup soccer match in front of the goal" loading="lazy">
+                    </figure>
+                    <figure>
+                        <img class="whole" src="images/web/hsl-referee-844.webp" width="844" height="558" alt="Where the team stood as referees to train the network: the goalkeeper watches them from its goal" loading="lazy">
+                        <figcaption>Where the team stood as referees to train the network: the goalkeeper watches them from its goal</figcaption>
+                    </figure>
+                </div>
+                <div class="contributions">
+                    <div>
+                        <h3>Reading the Referee</h3>
+                        <p>A neural network that recognizes the signals of the referee from body key points. We trained it with our own images, with the team members as referees.</p>
+                    </div>
+                    <div>
+                        <h3>Five-Player Tactics</h3>
+                        <p>New strategies for five-against-five matches, and a better dribble towards the goal that avoids losing the ball at the edge of the field.</p>
+                    </div>
+                    <div>
+                        <h3>Lighter Localization</h3>
+                        <p>We removed unnecessary readings from the robot position estimate, so it needs less computing.</p>
+                    </div>
+                    <div>
+                        <h3>Faster Diagnosis</h3>
+                        <p>Pressing the back of the head makes the robot report its latest critical failures, without opening its logs.</p>
+                    </div>
+                </div>
+                <p class="card-links"><a href="https://github.com/RoboCup-SPL/TeamDescriptionPapers/raw/master/2024/SPL_2024_TDP_SABANA_Herons.pdf" target="_blank" rel="noopener">Team paper 2024</a><a href="https://github.com/JorgeCastellanosR/SabanaHerons_2024" target="_blank" rel="noopener">Code 2024</a></p>
+            </section>
+
+            <section class="hsl-section">
+                <h2>RoboCup 2022</h2>
+                <p>We finished ninth among 13 teams in the main competition of the Standard Platform League in Bangkok, with wins over Naova (3–0) and NomadZ (1–0).</p>
+                <img class="wide-photo" src="images/web/robocup-2022-1440.webp" srcset="images/web/robocup-2022-640.webp 640w, images/web/robocup-2022-1440.webp 1440w" sizes="(max-width: 900px) 84vw, 900px" width="1440" height="810" alt="Team members programming a NAO robot on the field at RoboCup 2022" loading="lazy">
+                <div class="contributions">
+                    <div>
+                        <h3>Our Own Behaviors</h3>
+                        <p>We wrote how the striker, the defenders and the goalkeeper play, including penalties and kick-ins.</p>
+                    </div>
+                    <div>
+                        <h3>Our Own Kicks</h3>
+                        <p>The kicks and the special movements of the goalkeeper were programmed entirely by the team.</p>
+                    </div>
+                </div>
+                <p class="card-links"><a href="https://github.com/JorgeCastellanosR/Sabana-Herons-SPL" target="_blank" rel="noopener">Code 2022</a></p>
+            </section>
+
+            <section class="hsl-section">
+                <h2>RoboCup 2019</h2>
+                <p>It was our first RoboCup, in Sydney. We got our first win, 4–0 over MiPal, and then finished second in the Challenge Shield after a 4–3 final against Starkit.</p>
+                <img class="wide-photo small-photo" src="images/web/robocup-2019-588.webp" width="588" height="330" alt="The first Sabana Herons team, which competed at RoboCup 2019" loading="lazy">
+                <div class="contributions">
+                    <div>
+                        <h3>Smart Positioning</h3>
+                        <p>An algorithm that looks for the best position of the team on the field. We released it in 2019 and updated it for 2022, with a map of the zones of the field.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="hsl-section">
+                <h2>Research</h2>
+                <ul class="papers">
+                    <li><cite lang="en" translate="no">A Teacher-Guided Reinforcement Learning Pipeline for Role-Conditioned Football Cognition in Humanoid Robots</cite><span translate="no">LARS 2026</span></li>
+                    <li><cite lang="en" translate="no"><a href="https://doi.org/10.1016/j.dib.2025.112145" target="_blank" rel="noopener">LSC-54: A Landmark-Based Dataset for Colombian Sign Language</a></cite><span translate="no">Data in Brief 2025</span></li>
+                    <li><cite lang="en" translate="no"><a href="https://doi.org/10.1109/ColCACI67437.2025.11230902" target="_blank" rel="noopener">Comparison of Neural Networks with a Numerical Method for Obtaining the Inverse Kinematic of a Bipedal Robot</a></cite><span translate="no">IEEE ColCACI 2025</span></li>
+                    <li><cite lang="en" translate="no"><a href="https://doi.org/10.3389/frobt.2024.1475069" target="_blank" rel="noopener">Learning Signs with NAO: Humanoid Robot as a Tool for Helping to Learn Colombian Sign Language</a></cite><span translate="no">Frontiers in Robotics and AI 2024</span></li>
+                    <li><cite lang="en" translate="no"><a href="https://doi.org/10.1109/LA-CCI62337.2024.10814896" target="_blank" rel="noopener">Construction and Evaluation of a Dynamic Sign Dataset for the Colombian Sign Language</a></cite><span translate="no">IEEE LA-CCI 2024</span></li>
+                </ul>
+            </section>
+
+            <!-- DOCUMENTACIÓN -->
+            <section class="hsl-section light-bg">
+                <h2>Documentation</h2>
+
+                <div class="docs-grid">
+                    <a href="Documents/Flashing_NAOs.pdf" target="_blank" rel="noopener" class="doc-card">
+                        <h3>Getting Started</h3>
+                        <p>Flashing NAOs with Sabana Herons' software</p>
+                    </a>
+                </div>
+            </section>
+
+            <!-- OPEN SOURCE -->
+            <section class="hsl-section open-source">
+                <h2>Open Source Development</h2>
+                <p>We believe that true innovation happens when knowledge is shared. Sabana Herons is deeply committed to Open Source principles, contributing our code and research to the global community. By making our work accessible, we aim to foster collaboration and accelerate the advancement of autonomous robotics worldwide.</p>
+
+                <a href="https://github.com/applied-robotics-unisabana/SabanaHerons2026" target="_blank" rel="noopener" class="github-btn">
+                View on GitHub
+                </a>
+            </section>
+
+            <!-- GALERÍA HISTÓRICA -->
+            <section class="hsl-section project-gallery" aria-labelledby="hsl-gallery-title">
+                <div class="gallery-heading">
+                    <h2 id="hsl-gallery-title">HSL Gallery</h2>
+                    <p>A collection of moments from previous stages of our Humanoid Soccer League journey.</p>
+                </div>
+                <div class="gallery-grid">
+                    <figure class="gallery-item">
+                        <img src="images/web/hsl-itandroids-951.webp" srcset="images/web/hsl-itandroids-640.webp 640w, images/web/hsl-itandroids-951.webp 951w" sizes="(max-width: 700px) 84vw, 360px" width="951" height="605" alt="Sabana Herons and ITAndroids members with their flags and robots on the field" loading="lazy">
+                    </figure>
+                    <figure class="gallery-item">
+                        <img src="images/web/hsl-team-1280.webp" srcset="images/web/hsl-team-640.webp 640w, images/web/hsl-team-1280.webp 1280w" sizes="(max-width: 700px) 84vw, 360px" width="1280" height="1872" alt="Sabana Herons team with its flags and NAO robots at a competition" loading="lazy">
+                    </figure>
+                    <figure class="gallery-item">
+                        <img src="images/web/hsl-booster-1080.webp" srcset="images/web/hsl-booster-640.webp 640w, images/web/hsl-booster-1080.webp 1080w" sizes="(max-width: 700px) 84vw, 360px" width="1080" height="760" alt="Two NAO robots in Sabana Herons jerseys next to a Booster humanoid robot" loading="lazy">
+                    </figure>
+                </div>
+                <button class="gallery-toggle" type="button" aria-expanded="false">View more photos</button>
+            </section>
+        </main>
+        <footer class="footer">
+            <div class="footer-top" id="col1-footer">
+                <div class="footer-col" id="col12-footer">
+                    <img src="images/web/logo-full-320.webp" alt="Applied Robotics Research Group, Universidad de La Sabana" class="footer-logo" width="160" height="160" loading="lazy">
+                    <img src="images/logoUnisabana.png" alt="Universidad de La Sabana, Faculty of Engineering" id="logoUnisabana" width="200" height="82" loading="lazy">
+                </div>
+                <div id="footer-contactLocation">
+                    <div class="footer-col footer-info">
+                        <h3>Contact Details</h3>
+                        <p><span>Email:</span> <a href="mailto:jorge.castellanos@unisabana.edu.co" translate="no">jorge.castellanos@unisabana.edu.co</a></p>
+                        <a href="https://www.instagram.com/applied_robotics_unisabana?igsh=b2ZmeTJqb3Zyenk=" target="_blank" rel="noopener" class="icon"><img src="images/instagram.png" alt="Instagram" id="instagram" width="17" height="17"></a>
+                    </div>
+
+                    <div class="footer-col footer-info">
+                        <h3>Location</h3>
+                        <p translate="no">Campus del Puente del Común,<br>
+                        Km. 7, Autopista Norte de Bogotá.<br>
+                        Chía, Cundinamarca, Colombia.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <hr class="footer-divider">
+            <div class="footer-bottom">
+                <span class="copyright">
+                    This website does not represent Universidad de La Sabana and reflects only the views and work of the Applied Robotics Research Group.
+                </span>
+            </div>
+        </footer>
+    </body>
+</html>

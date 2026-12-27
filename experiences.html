@@ -1,179 +1,227 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
     <head>
-        <meta charset="UTF-8" name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Experiences | Sabana Herons</title>
+        <meta name="description" content="Competitions, awards and research results of Sabana Herons since 2019, from RoboCup to SGSMA and Sabana Hack.">
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="Sabana Herons">
+        <meta property="og:title" content="Experiences | Sabana Herons">
+        <meta property="og:description" content="Competitions, awards and research results of Sabana Herons since 2019, from RoboCup to SGSMA and Sabana Hack.">
+        <meta property="og:url" content="https://applied-robotics-unisabana.github.io/SabanaHeronsWeb/experiences.html">
+        <meta property="og:image" content="https://applied-robotics-unisabana.github.io/SabanaHeronsWeb/images/web/share.jpg">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta name="twitter:card" content="summary_large_image">
         <link rel="icon" href="images/Garza.png" type="image/png">
+        <link rel="preload" href="fonts/libre-franklin-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
         <link rel="stylesheet" type="text/css" href="style.css">
+        <script src="site.js"></script>
     </head>
     <body>
+        <a class="skip-link visually-hidden" href="#content">Skip to content</a>
         <header>
-            <a href="index.html">
-                <h2>
-                    <img src="images/Garza.png" alt="Logo" id="logo"> 
-                    Sabana Herons
-                </h2>
-            </a>
-            <input type="checkbox" id="menu-toggle">
-            <label for="menu-toggle" class="menu-icon">
-                <span></span>
-                <span></span>
-                <span></span>
-            </label>
-            <nav class="nav-links">
+            <a class="brand" href="index.html" translate="no"><img src="images/web/heron-160.webp" alt="" id="logo" width="53" height="53">Sabana Herons</a>
+            <nav class="nav-links" id="site-nav" aria-label="Main">
                 <a href="index.html">Home</a>
                 <a href="about.html">About</a>
                 <a href="team.html">Team</a>
-                <a href="experiences.html">Experiences</a>
+                <a href="experiences.html" aria-current="page">Experiences</a>
                 <a href="projects.html">Projects</a>
+                <a href="members.html">For members</a>
             </nav>
         </header>
         <main id="experiences">
+            <a id="content" tabindex="-1"></a>
             <div class="experiences-header">
                 <h1>Our Experiences</h1>
                 <p>We have participated in both national and international robotics competitions, gaining valuable experience and learning from each challenge to continuously improve our technical and teamwork skills.</p>
             </div>
 
+            <!-- Newest first. With an odd number of events, add experience-card--wide to the first one so every row is complete. -->
             <section class="experiences-grid">
-                <!-- Card 1 -->
-                <article class="experience-card">
-                    <div class="experience-top">
-                        <span class="year">July 2026</span>
-                        <span class="position">Incheon, South Korea</span>
-                    </div>
-
-                    <h2>RoboCup 2026</h2>
-
-                    <span class="category">Humanoid Soccer League - Small Division</span>
-
-                    <p>Transitioned to the Humanoid Soccer League. We engineered a cohesive software ecosystem featuring a bespoke whistle-detection system, a computer vision pipeline custom-tuned for the Trionda ball, and a specialized MAPPO-based reinforcement learning framework. This architecture enables real-time, decentralized multi-agent coordination for adaptive field strategy and decisive team behavior.</p>
-
-                    <h4>Key Achievements</h4>
-                    <div class="badges">
-                        <span>Multi-Agent Reinforcement Learning</span>
-                        <span>Computer Vision</span>
-                        <span>Robot Soccer</span>
-                    </div>
+                <article class="experience-card experience-card--wide" style="--place: #3f6d53">
+                    <img class="place" src="images/web/lars-lawn-1280.webp" srcset="images/web/lars-lawn-640.webp 640w, images/web/lars-lawn-1280.webp 1280w" sizes="84vw" alt="Sabana Herons group photo at LARS/LARC 2026, on the lawn" width="1280" height="695" loading="lazy" style="object-position: 50% 18%">
+                    <h2>LARS/LARC 2026</h2>
+                    <p class="meta"><time datetime="2026-11">November 2026</time><span>Bogotá, Colombia</span></p>
+                    <p class="result"><span><strong>3 accepted research papers</strong><span>Rescue robotics, robotic chess and humanoid soccer</span></span></p>
+                    <p class="summary">Presented three papers on tracked rescue robotics, autonomous robotic chess and reinforcement learning for humanoid soccer. Members of our group also reviewed papers for the program committee and co-chaired technical sessions.</p>
+                    <ul class="topics" aria-label="Topics"><li>Applied Robotics</li><li>Experimental Research</li></ul>
+                    <p class="card-links"><button type="button" data-photos="lars-photos">See photos</button><a href="projects.html#publications">See the papers</a><a href="https://events.vtools.ieee.org/m/565793" target="_blank" rel="noopener">Official site</a></p>
                 </article>
 
-                <!-- Card 2 -->
-                <article class="experience-card">
-                    <div class="experience-top">
-                        <span class="year">July 2026</span>
-                        <span class="position">Incheon, South Korea</span>
-                    </div>
-
-                    <h2>RoboCup 2026</h2>
-
-                    <span class="category">Rescue Robot League</span>
-
-                    <p>First participation in the RoboCup Rescue Robot League with a rescue robot designed, engineered, and built from the ground up by the team. The platform features a tracked mobility system with articulated flippers, modular additively manufactured components, integrated perception sensors, and a field-repair-oriented architecture developed specifically for challenging disaster-response environments.</p>
-
-                    <h4>Key Achievements</h4>
-                    <div class="badges">
-                        <span>Built from Scratch</span>
-                        <span>Mechanical Design</span>
-                        <span>Rescue Robotics</span>
-                    </div>
+                <article class="experience-card" style="--place: #1f5fa8">
+                    <img class="place" src="images/web/naoteam-cover-1080.webp" srcset="images/web/naoteam-cover-640.webp 640w, images/web/naoteam-cover-1080.webp 1080w" sizes="(max-width: 900px) 84vw, 41vw" alt="The team with three NAO robots, the Colombian flag and the Applied Robotics banner" width="1080" height="607" loading="lazy" style="object-position: 50% 0%">
+                    <h2>NaoTeam International Cup 2026</h2>
+                    <p class="meta"><time datetime="2026-11">November 2026</time><span>Mexico City, Mexico</span></p>
+                    <p class="result result--podium"><span><strong>3 first places</strong><span>Maze, five-meter race and penalty kicks</span></span></p>
+                    <p class="summary">Won all three categories with three NAO robots: maze solving, five-meter race and penalty kicks. The penalty final was decided in sudden death against the host team, at Tecnológico de Monterrey.</p>
+                    <ul class="topics" aria-label="Topics"><li>Autonomous Robotics</li><li>Autonomous Navigation</li></ul>
+                    <p class="card-links"><button type="button" data-photos="naoteam-photos">See photos</button><a href="https://www.instagram.com/ingenieriaunisabana/p/DfXj4SZHRrI/" target="_blank" rel="noopener">See the news</a></p>
                 </article>
 
-                <!-- Card 3 -->
-                <article class="experience-card">
-                    <div class="experience-top">
-                        <span class="year">November 2025</span>
-                        <span class="position">Chia, Colombia</span>
-                    </div>
-
-                    <h2>SabanaHack 2025</h2>
-
-                    <span class="category">Tocancipa Mayor's Office & Colombian Red Cross Challenge</span>
-
-                    <p>First place with an IoT solution using sensors and alarms to mitigate flooding risks in La Esmeralda, developed for the Tocancipá Mayor’s Office and the Colombian Red Cross.</p>
-
-                    <h4>Key Achievements</h4>
-                    <div class="badges">
-                        <span>1st Place</span>
-                        <span>IoT Solution</span>
-                        <span>Social Impact</span>
-                    </div>
+                <article class="experience-card" style="--place: #3f7d47">
+                    <img class="place" src="images/web/sabana-hack-team-1280.webp" srcset="images/web/sabana-hack-team-640.webp 640w, images/web/sabana-hack-team-1280.webp 1280w" sizes="(max-width: 900px) 84vw, 41vw" alt="Team Laplace posing with humanoid and four-legged robots at Sabana Hack" width="1280" height="960" loading="lazy" style="object-position: 50% 12%">
+                    <h2>Sabana Hack 2026</h2>
+                    <p class="meta"><time datetime="2026-10">October 2026</time><span>Chía, Colombia</span></p>
+                    <p class="result result--podium"><span><strong>1st place</strong><span>ANSROBEX Challenge</span></span></p>
+                    <p class="summary">Won first place with Laplace, a new approach to human–robot interaction in reception environments. The project integrated multi-robot coordination between the AgiBot X2 Ultra humanoid receptionist and the D1 mobile robot, autonomous navigation, facial recognition and expressive human-motion retargeting.</p>
+                    <ul class="topics" aria-label="Topics"><li>Human–Robot Interaction</li><li>Multi-Robot Coordination</li><li>Autonomous Navigation</li><li>Facial Recognition</li><li>Motion Retargeting</li></ul>
+                    <p class="card-links"><button type="button" data-photos="sabana-hack-photos">See photos</button><a href="https://www.unisabana.edu.co/programas/unidades-academicas/facultad-de-ingenieria/sabana-hack" target="_blank" rel="noopener">Official site</a></p>
                 </article>
 
-                <!-- Card 4 -->
-                <article class="experience-card">
-                    <div class="experience-top">
-                        <span class="year">July 2024</span>
-                        <span class="position">Eindhoven, Netherlands</span>
-                    </div>
+                <article class="experience-card" style="--place: #1f7f86">
+                    <img class="place" src="images/web/hsl-itandroids-951.webp" srcset="images/web/hsl-itandroids-640.webp 640w, images/web/hsl-itandroids-951.webp 951w" sizes="(max-width: 900px) 84vw, 41vw" alt="Sabana Herons and ITAndroids members with their flags and robots on the field" width="951" height="605" loading="lazy" style="object-position: 50% 60%">
+                    <h2>RoboCup 2026: Humanoid Soccer League</h2>
+                    <p class="meta"><time datetime="2026-07">July 2026</time><span>Incheon, South Korea</span></p>
+                    <p class="result"><span><strong>9th–12th place group</strong><span>Small Division, reached the play-in stage</span></span></p>
+                    <p class="summary">Competed in the Humanoid Soccer League Small Division with autonomous NAO V6 robots, reaching the play-in stage and finishing in the 9th–12th place group. The team adapted B-Human 2023 to HSL rules and developed onboard ball detection, whistle recognition and role-conditioned multi-agent reinforcement learning.</p>
+                    <ul class="topics" aria-label="Topics"><li>Multi-Agent Reinforcement Learning</li><li>Computer Vision</li></ul>
+                    <p class="card-links"><a href="hsl-history.html">View project</a><a href="https://2026.robocup.org/" target="_blank" rel="noopener">Official site</a></p>
+                </article>
 
+                <article class="experience-card" style="--place: #7e5a86">
+                    <img class="place" src="images/web/rescue-team-1280.webp" srcset="images/web/rescue-team-640.webp 640w, images/web/rescue-team-1280.webp 1280w" sizes="(max-width: 900px) 84vw, 41vw" alt="Rescue team members at the RoboCup Rescue arena" width="1280" height="960" loading="lazy" style="object-position: 50% 55%">
+                    <h2>RoboCup 2026: Rescue Robot League</h2>
+                    <p class="meta"><time datetime="2026-07">July 2026</time><span>Incheon, South Korea</span></p>
+                    <p class="result"><span><strong>First participation</strong><span>RoboCup Rescue Robot League</span></span></p>
+                    <p class="summary">Represented Universidad de La Sabana in the RoboCup Rescue Robot League with a custom-built mobile robot designed for disaster-response scenarios. Its tracked platform integrates articulated flippers, modular mechanical components and onboard perception, with an emphasis on mobility, teleoperation and field repairability.</p>
+                    <ul class="topics" aria-label="Topics"><li>Custom Tracked Platform</li><li>Modular Mechanical Design</li><li>Rescue Robotics</li></ul>
+                    <p class="card-links"><a href="rescue.html">View project</a><a href="https://2026.robocup.org/" target="_blank" rel="noopener">Official site</a></p>
+                </article>
+
+                <article class="experience-card" style="--place: #a4532f">
+                    <img class="place" src="images/web/sgsma-cover-1080.webp" srcset="images/web/sgsma-cover-640.webp 640w, images/web/sgsma-cover-1080.webp 1080w" sizes="(max-width: 900px) 84vw, 41vw" width="1080" height="636" alt="First-place certificate being presented to the team at SGSMA 2026" loading="lazy" style="object-position: 50% 75%">
+                    <h2>SGSMA 2026</h2>
+                    <p class="meta"><time datetime="2026-06">June 2026</time><span>Santiago, Chile</span></p>
+                    <p class="result result--podium"><span><strong>1st place</strong><span>Synchrophasor Anomaly Detection Competition</span></span></p>
+                    <p class="summary">Won first place with STAR-PMU, a system combining temporal graph analysis and deep learning to detect, classify and localize disturbances in smart grids, evaluated on the IEEE 39-bus test system.</p>
+                    <ul class="topics" aria-label="Topics"><li>Smart Grid Analytics</li><li>Graph-Based Deep Learning</li><li>Anomaly Detection</li></ul>
+                    <p class="card-links"><button type="button" data-photos="sgsma-photos">See photos</button><a href="https://sgsma2026.cl/" target="_blank" rel="noopener">Official site</a></p>
+                </article>
+
+                <article class="experience-card" style="--place: #4f56a5">
+                    <img class="place" src="images/web/arm-robot-480.webp" width="480" height="640" alt="Robot arm with a gripper at the MATLAB and Simulink booth of the ARM Challenge" loading="lazy" style="object-position: 50% 7%">
+                    <h2>RoboCup ARM Challenge 2026</h2>
+                    <p class="meta"><time datetime="2026-05">May 2026</time><span>Online qualification round</span></p>
+                    <p class="result"><span><strong>10th place</strong><span>Autonomous Robot Manipulation</span></span></p>
+                    <p class="summary">Finished tenth, with 630 points, in our first RoboCup Autonomous Robot Manipulation (ARM) Challenge, organized by RoboCup, MathWorks and Universal Robots. In a simulated recycling task, teams program a robot arm with MATLAB and Simulink to detect, grasp and sort bottles, cans and pouches into two bins.</p>
+                    <ul class="topics" aria-label="Topics"><li>MATLAB &amp; Simulink</li><li>Computer Vision</li></ul>
+                    <p class="card-links"><button type="button" data-photos="arm-photos">See photos</button><a href="https://arm.robocup.org/" target="_blank" rel="noopener">Official site</a></p>
+                </article>
+
+                <article class="experience-card" style="--place: #7f8a56">
+                    <img class="place" src="images/web/ecosystem-team-1280.webp" srcset="images/web/ecosystem-team-640.webp 640w, images/web/ecosystem-team-1280.webp 1280w" sizes="(max-width: 900px) 84vw, 41vw" alt="The Ecosystem Safeguard team and its partners with the drone, under the EPICS in IEEE and Sopó logos" width="1280" height="766" loading="lazy" style="object-position: 50% 60%">
+                    <h2>IEEE EPICS: Ecosystem Safeguard</h2>
+                    <p class="meta"><span class="when">2025–2026</span><span>Sopó, Colombia</span></p>
+                    <p class="result"><span><strong>EPICS in IEEE funding</strong><span>In collaboration with the municipality of Sopó</span></span></p>
+                    <p class="summary">Developed an aerial monitoring and computer vision solution for livestock monitoring in Colombian páramos. The project, supported by EPICS in IEEE and developed in collaboration with the municipality of Sopó, combines cattle detection, interactive mapping and georeferenced data reporting to support environmental protection.</p>
+                    <ul class="topics" aria-label="Topics"><li>Environmental Monitoring</li><li>AI-Powered Detection</li><li>Community Impact</li></ul>
+                    <p class="card-links"><a href="ecosystem.html">View project</a><a href="https://epics.ieee.org/project/autonomous-aerial-surveillance-for-livestock-monitoring-and-water-protection-in-colombias-moorlands/" target="_blank" rel="noopener">Official site</a></p>
+                </article>
+
+                <article class="experience-card" style="--place: #2f7f86">
+                    <img class="place" src="images/web/nao-lineup-1280.webp" srcset="images/web/nao-lineup-640.webp 640w, images/web/nao-lineup-1280.webp 1280w" sizes="(max-width: 900px) 84vw, 41vw" alt="" width="1280" height="956" loading="lazy" style="object-position: 50% 35%">
+                    <h2>Colombian Sign Language with NAO</h2>
+                    <p class="meta"><span class="when">2024–2026</span><span>Chía, Colombia</span></p>
+                    <p class="result"><span><strong>3 published papers</strong><span>Research project featured in national media</span></span></p>
+                    <p class="summary">A NAO robot that recognizes the 11 color signs of Colombian Sign Language and helps people practice them, with an F1 score of 93.8% using its own camera. The project was the master's research of Juan Esteban Mora Zárate with professors Claudia Garzón and Jorge Castellanos.</p>
+                    <ul class="topics" aria-label="Topics"><li>Human–Robot Interaction</li><li>Computer Vision</li><li>Social Impact</li></ul>
+                    <p class="card-links"><a href="projects.html#publications">See the papers</a><a href="https://www.unisabana.edu.co/noticias/sello-sabana/un-robot-para-ensenar-vocabulario-basico-tecnologia-colombiana-impulsa-el-aprendizaje-de-la-lengua" target="_blank" rel="noopener">See the news</a></p>
+                </article>
+
+                <article class="experience-card" style="--place: #2f6f97">
+                    <img class="place" src="images/web/sabana-hack-2025-1280.webp" srcset="images/web/sabana-hack-2025-640.webp 640w, images/web/sabana-hack-2025-1280.webp 1280w" sizes="(max-width: 900px) 84vw, 41vw" alt="The Mecanimals team holding the first-place check at Sabana Hack 2025" width="1280" height="960" loading="lazy" style="object-position: 50% 40%">
+                    <h2>Sabana Hack 2025</h2>
+                    <p class="meta"><time datetime="2025-11">November 2025</time><span>Chía, Colombia</span></p>
+                    <p class="result result--podium"><span><strong>1st place</strong><span>Tocancipá Mayor's Office &amp; Colombian Red Cross Challenge</span></span></p>
+                    <p class="summary">Team Mecanimals won first place with a flood early-warning system for La Esmeralda, built in under 48 hours for the Tocancipá Mayor’s Office and the Colombian Red Cross. It combined IoT sensors, computer vision, dynamic maps and direct alerts to the community.</p>
+                    <ul class="topics" aria-label="Topics"><li>IoT Solution</li><li>Computer Vision</li><li>Social Impact</li></ul>
+                    <p class="card-links"><a href="https://www.unisabana.edu.co/eventos/sabana-hack" target="_blank" rel="noopener">Official site</a></p>
+                </article>
+
+                <article class="experience-card" style="--place: #c8641e">
+                    <img class="place" src="images/web/hsl-match-1280.webp" srcset="images/web/hsl-match-640.webp 640w, images/web/hsl-match-1280.webp 1280w" sizes="(max-width: 900px) 84vw, 41vw" alt="NAO robots playing a RoboCup soccer match in front of the goal" width="1280" height="960" loading="lazy" style="object-position: 50% 45%">
                     <h2>RoboCup 2024</h2>
-
-                    <span class="category">Standard Platform League - Challenge Shield</span>
-
-                    <p>Participation in a highly competitive international robotics event, focusing on autonomous behavior and improvement of Computer Vision.</p>
-
-                    <h4>Key Achievements</h4>
-                    <div class="badges">
-                        <span>Autonomous Robotics</span>
-                    </div>
+                    <p class="meta"><time datetime="2024-07">July 2024</time><span>Eindhoven, Netherlands</span></p>
+                    <p class="result"><span><strong>Challenge Shield</strong><span>Standard Platform League</span></span></p>
+                    <p class="summary">Competed in the Challenge Shield of the Standard Platform League with autonomous NAO robots, focusing on autonomous behavior and computer vision. The team beat RedBackBots 5–0 and lost 2–1 to WisTex United, the eventual champion.</p>
+                    <ul class="topics" aria-label="Topics"><li>Autonomous Robotics</li></ul>
+                    <p class="card-links"><a href="https://2024.robocup.org/" target="_blank" rel="noopener">Official site</a></p>
                 </article>
 
-                <!-- Card 5 -->
-                <article class="experience-card">
-                    <div class="experience-top">
-                        <span class="year">July 2022</span>
-                        <span class="position">Bangkok, Thailand</span>
-                    </div>
-
+                <article class="experience-card" style="--place: #8c3f63">
+                    <img class="place" src="images/web/robocup-2022-1440.webp" srcset="images/web/robocup-2022-640.webp 640w, images/web/robocup-2022-1440.webp 1440w" sizes="(max-width: 900px) 84vw, 41vw" alt="Team members programming a NAO robot on the field at RoboCup 2022" width="1440" height="810" loading="lazy" style="object-position: 50% 50%">
                     <h2>RoboCup 2022</h2>
-
-                    <span class="category">Standard Platform League - Challenge Shield</span>
-
-                    <p>International participation in the Standard Platform League, strengthening skills in autonomous robotics and teamwork.</p>
-
-                    <h4>Key Achievements</h4>
-                    <div class="badges">
-                        <span>Top 10</span>
-                        <span>Autonomous Robotics</span>
-                    </div>
+                    <p class="meta"><time datetime="2022-07">July 2022</time><span>Bangkok, Thailand</span></p>
+                    <p class="result"><span><strong>9th place</strong><span>Standard Platform League</span></span></p>
+                    <p class="summary">Finished ninth among the 13 teams of the Standard Platform League, strengthening our skills in autonomous robotics and teamwork.</p>
+                    <ul class="topics" aria-label="Topics"><li>Autonomous Robotics</li></ul>
+                    <p class="card-links"><a href="https://2022.robocup.org/" target="_blank" rel="noopener">Official site</a></p>
                 </article>
-            
-                <!-- Card 6 -->
-                <article class="experience-card">
-                    <div class="experience-top">
-                        <span class="year">July 2019</span>
-                        <span class="position">Sydney, Australia</span>
-                    </div>
 
+                <article class="experience-card" style="--place: #1d5f9e">
+                    <img class="place" src="images/web/robocup-2019-588.webp" alt="The first Sabana Herons team, which competed at RoboCup 2019" width="588" height="330" loading="lazy" style="object-position: 50% 50%">
                     <h2>RoboCup 2019</h2>
-
-                    <span class="category">Standard Platform League - Challenge Shield</span>
-
-                    <p>Strong performance in the Standard Platform League, achieving second place through effective multi-agent coordination and decision-making.</p>
-
-                    <h4>Key Achievements</h4>
-                    <div class="badges">
-                        <span>2nd Place</span>
-                        <span>Autonomous Robotics</span>
-                    </div>
+                    <p class="meta"><time datetime="2019-07">July 2019</time><span>Sydney, Australia</span></p>
+                    <p class="result result--podium"><span><strong>2nd place</strong><span>Standard Platform League, Challenge Shield</span></span></p>
+                    <p class="summary">Reached the final of the Challenge Shield after beating NTU RoboPAL 2–1 in the semifinal, and took second place in a close final that Starkit won 4–3.</p>
+                    <ul class="topics" aria-label="Topics"><li>Autonomous Robotics</li></ul>
+                    <p class="card-links"><a href="https://2019.robocup.org/" target="_blank" rel="noopener">Official site</a></p>
                 </article>
             </section>
+
+            <!-- Opened by the "See photos" buttons -->
+            <div class="event-photos" id="lars-photos" hidden>
+                <img src="images/web/lars-banner-1200.webp" srcset="images/web/lars-banner-640.webp 640w, images/web/lars-banner-1200.webp 1200w" sizes="(max-width: 900px) 84vw, 40vw" width="1200" height="1600" alt="Three Sabana Herons members next to the LARS/LARC 2026 banner" loading="lazy">
+                <img src="images/web/lars-rescue-talk-960.webp" srcset="images/web/lars-rescue-talk-640.webp 640w, images/web/lars-rescue-talk-960.webp 960w" sizes="(max-width: 900px) 84vw, 40vw" width="960" height="1280" alt="Presentation of the rescue robot paper at LARS 2026" loading="lazy">
+                <img src="images/web/lars-chess-talk-1280.webp" srcset="images/web/lars-chess-talk-640.webp 640w, images/web/lars-chess-talk-1280.webp 1280w" sizes="(max-width: 900px) 84vw, 40vw" width="1280" height="960" alt="Presentation of the UR5 ChessBot paper at LARS 2026" loading="lazy">
+                <img src="images/web/lars-lawn-1280.webp" srcset="images/web/lars-lawn-640.webp 640w, images/web/lars-lawn-1280.webp 1280w" sizes="(max-width: 900px) 84vw, 40vw" width="1280" height="695" alt="Sabana Herons group photo at LARS/LARC 2026, on the lawn" loading="lazy">
+                <img src="images/web/lars-mural-1280.webp" srcset="images/web/lars-mural-640.webp 640w, images/web/lars-mural-1280.webp 1280w" sizes="(max-width: 900px) 84vw, 40vw" width="1280" height="960" alt="Sabana Herons group photo at LARS/LARC 2026, next to a colorful mural" loading="lazy">
+                <img src="images/web/lars-canopy-1280.webp" srcset="images/web/lars-canopy-640.webp 640w, images/web/lars-canopy-1280.webp 1280w" sizes="(max-width: 900px) 84vw, 40vw" width="1280" height="960" alt="Sabana Herons group photo at LARS/LARC 2026, arm in arm under a canopy" loading="lazy">
+                <img src="images/web/lars-steps-1280.webp" srcset="images/web/lars-steps-640.webp 640w, images/web/lars-steps-1280.webp 1280w" sizes="(max-width: 900px) 84vw, 40vw" width="1280" height="960" alt="Sabana Herons group photo at LARS/LARC 2026, on the garden steps" loading="lazy">
+            </div>
+            <div class="event-photos" id="naoteam-photos" hidden>
+                <img src="images/web/naoteam-flag-1080.webp" srcset="images/web/naoteam-flag-640.webp 640w, images/web/naoteam-flag-1080.webp 1080w" sizes="(max-width: 900px) 84vw, 40vw" width="1080" height="1350" alt="The team with three NAO robots, the Colombian flag and the Applied Robotics banner" loading="lazy">
+                <img src="images/web/naoteam-robots-1080.webp" srcset="images/web/naoteam-robots-640.webp 640w, images/web/naoteam-robots-1080.webp 1080w" sizes="(max-width: 900px) 84vw, 40vw" width="1080" height="1350" alt="Sabana Herons members holding two NAO robots at the NaoTeam Cup" loading="lazy">
+                <img src="images/web/naoteam-certificates-1080.webp" srcset="images/web/naoteam-certificates-640.webp 640w, images/web/naoteam-certificates-1080.webp 1080w" sizes="(max-width: 900px) 84vw, 40vw" width="1080" height="1350" alt="The team receiving its certificates at the NaoTeam Cup" loading="lazy">
+            </div>
+            <div class="event-photos" id="sgsma-photos" hidden>
+                <img src="images/web/sgsma-certificate-1080.webp" srcset="images/web/sgsma-certificate-640.webp 640w, images/web/sgsma-certificate-1080.webp 1080w" sizes="(max-width: 900px) 84vw, 40vw" width="1080" height="1350" alt="First-place certificate being presented to the team at SGSMA 2026" loading="lazy">
+                <img src="images/web/sgsma-winners-1080.webp" srcset="images/web/sgsma-winners-640.webp 640w, images/web/sgsma-winners-1080.webp 1080w" sizes="(max-width: 900px) 84vw, 40vw" width="1080" height="1350" alt="Two team members holding the first-place certificate in Santiago" loading="lazy">
+                <img src="images/web/sgsma-flags-1080.webp" srcset="images/web/sgsma-flags-640.webp 640w, images/web/sgsma-flags-1080.webp 1080w" sizes="(max-width: 900px) 84vw, 40vw" width="1080" height="1350" alt="Team members with the Universidad de La Sabana and Applied Robotics flags at SGSMA 2026" loading="lazy">
+                <img src="images/web/pmu-gui-1500.webp" srcset="images/web/pmu-gui-640.webp 640w, images/web/pmu-gui-1500.webp 1500w" sizes="(max-width: 900px) 84vw, 40vw" width="1500" height="940" alt="Fault monitor of team SRAUS showing the IEEE 39-bus network, with the affected buses in red" loading="lazy">
+                <img src="images/web/pmu-fault-1500.webp" srcset="images/web/pmu-fault-640.webp 640w, images/web/pmu-fault-1500.webp 1500w" sizes="(max-width: 900px) 84vw, 40vw" width="1500" height="1000" alt="Voltage and frequency at eight buses of the simulated network during a fault at bus 39" loading="lazy">
+            </div>
+            <div class="event-photos" id="arm-photos" hidden>
+                <img src="images/web/arm-robot-480.webp" width="480" height="640" alt="Robot arm with a gripper at the MATLAB and Simulink booth of the ARM Challenge" loading="lazy">
+                <img src="images/web/arm-booth-480.webp" width="480" height="640" alt="Robot arm over a table with bottles and cans at the ARM Challenge booth" loading="lazy">
+                <img src="images/web/arm-certificate-1170.webp" srcset="images/web/arm-certificate-640.webp 640w, images/web/arm-certificate-1170.webp 1170w" sizes="(max-width: 900px) 84vw, 40vw" width="1170" height="1560" alt="Certificate of achievement of Sabana Herons in the ARM Challenge 2026" loading="lazy">
+            </div>
+            <div class="event-photos" id="sabana-hack-photos" hidden>
+                <img src="images/web/sabana-hack-check-1280.webp" srcset="images/web/sabana-hack-check-640.webp 640w, images/web/sabana-hack-check-1280.webp 1280w" sizes="(max-width: 900px) 84vw, 40vw" width="1280" height="960" alt="Team Laplace holding the first-place check of the ANSROBEX Challenge" loading="lazy">
+                <img src="images/web/sabana-hack-team-1280.webp" srcset="images/web/sabana-hack-team-640.webp 640w, images/web/sabana-hack-team-1280.webp 1280w" sizes="(max-width: 900px) 84vw, 40vw" width="1280" height="960" alt="Team Laplace posing with humanoid and four-legged robots at Sabana Hack" loading="lazy">
+                <img src="images/web/sabana-hack-robots-758.webp" srcset="images/web/sabana-hack-robots-640.webp 640w, images/web/sabana-hack-robots-758.webp 758w" sizes="(max-width: 900px) 84vw, 40vw" width="758" height="712" alt="Humanoid robots, a NAO and a four-legged robot at Sabana Hack" loading="lazy">
+                <img src="images/web/sabana-hack-badges-1200.webp" srcset="images/web/sabana-hack-badges-640.webp 640w, images/web/sabana-hack-badges-1200.webp 1200w" sizes="(max-width: 900px) 84vw, 40vw" width="1200" height="1600" alt="Badges and table sign of team Laplace at Sabana Hack" loading="lazy">
+            </div>
         </main>
         <footer class="footer">
             <div class="footer-top" id="col1-footer">
                 <div class="footer-col" id="col12-footer">
-                    <img src="images/LogoCompleto.png" alt="Full Logo" class="footer-logo">
-                    <img src="images/logoUnisabana.png" alt="Logo Unisabana" id="logoUnisabana">
+                    <img src="images/web/logo-full-320.webp" alt="Applied Robotics Research Group, Universidad de La Sabana" class="footer-logo" width="160" height="160" loading="lazy">
+                    <img src="images/logoUnisabana.png" alt="Universidad de La Sabana, Faculty of Engineering" id="logoUnisabana" width="200" height="82" loading="lazy">
                 </div>
                 <div id="footer-contactLocation">
-                    <div class="footer-col" id="col23-footer">
+                    <div class="footer-col footer-info">
                         <h3>Contact Details</h3>
-                        <p>Email: <a href="mailto:jorge.castellanos@unisabana.edu.co">jorge.castellanos@unisabana.edu.co</a></p>
-                        <a href="https://www.instagram.com/applied_robotics_unisabana?igsh=b2ZmeTJqb3Zyenk="><span class="icon"><img src="images/instagram.png" alt="IG" id="instagram"></span></a>
+                        <p><span>Email:</span> <a href="mailto:jorge.castellanos@unisabana.edu.co" translate="no">jorge.castellanos@unisabana.edu.co</a></p>
+                        <a href="https://www.instagram.com/applied_robotics_unisabana?igsh=b2ZmeTJqb3Zyenk=" target="_blank" rel="noopener" class="icon"><img src="images/instagram.png" alt="Instagram" id="instagram" width="17" height="17"></a>
                     </div>
 
-                    <div class="footer-col" id="col23-footer">
+                    <div class="footer-col footer-info">
                         <h3>Location</h3>
-                        <p>Campus del Puente del Común,<br>
+                        <p translate="no">Campus del Puente del Común,<br>
                         Km. 7, Autopista Norte de Bogotá.<br>
                         Chía, Cundinamarca, Colombia.
                         </p>
@@ -183,7 +231,7 @@
             <hr class="footer-divider">
             <div class="footer-bottom">
                 <span class="copyright">
-                    This website does not represent Universidad de la sabana and reflects only the views and work of the Applied Robotics Research Seedbed.
+                    This website does not represent Universidad de La Sabana and reflects only the views and work of the Applied Robotics Research Group.
                 </span>
             </div>
         </footer>
