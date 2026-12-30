@@ -2059,8 +2059,18 @@ main {
   line-height: 1.55;
 }
 
+.paper-card .doi {
+  margin-block: 14px 0;
+  color: var(--light-gray);
+  font-size: 0.917rem;
+  overflow-wrap: anywhere;
+}
+
+.paper-grid + .paper-grid { margin-top: 26px; }
+
 .paper-card .topics { margin-block: 16px 0; }
-.paper-card .card-links { margin-block: auto 14px; padding-top: 10px; }
+.paper-card .topics + .doi { margin-top: auto; padding-top: 14px; }
+.paper-card .card-links { margin-block: 0 14px; padding-top: 6px; }
 
 @media (max-width: 900px) {
   .paper-grid, .paper-grid--three { grid-template-columns: minmax(0, 1fr); }
